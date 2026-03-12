@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= typeof(title) == "undefined"? 'Interconnector' : `${title} | interconnector` %></title>
+    <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;900&family=Ubuntu&display=swap"
+    rel="stylesheet">
+
+  <!-- Css Stylesheets -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/videos.css">
+  <link rel="stylesheet" href="/main.css">
+  <link rel="icon" href="/images/favicon.ico?v=2">
+
+  <!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/c45016971f.js" crossorigin="anonymous"></script>
+
+  <!-- Bootstrap Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+    integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
+    crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Profile Template -->
+     <div class="home-posts w-100">
+        <div class="container p-0">
+            <div class="nav-bar pt-0">
+              <section id="verNavBar">
+                <div class="col-md-3 col-sm-12 hor-nav">
+                 <nav class="nav navbar-nav navbar-white ps-2">
+                  <!-- Nav Brand -->
+                  <a class="navbar-brand" href="/"><span class="brand-logo ps-1"><i class="fa-solid fa-dice-d20 "></i></span> <span class="brand-name">inter<span class="brand-color">connector</span></span> </a>
+                  <!-- Nav Items -->
+                  <div class="row costum-row-size mx-0">
+                    <div class="col-md-12 col-sm-12  px-0">
+                      <ul class="nav navbar-nav text-start list-group costum-hover-effect h-nav-decoration">
+                        <li class="nav-item  mb-1 py-1 px-2 list-group-item-action rounded">
+                          <a class="nav-link hor-nav-font" href="/"><span><i
+                             class="fa-solid fa-house hor-nav-icon"></i></span> <span class="media-text ps-3">Home</span></a>
+                        </li>
+                        <li class="nav-item mb-1 py-1 px-2 list-group-item-action rounded media-icons">
+                          <a class="nav-link hor-nav-font" href="/messages"><span><i
+                                class="fa-brands fa-facebook-messenger hor-nav-icon position-relative">
+                                <span
+                                  class="position-absolute top-0 start-75 translate-middle badge rounded-pill bg-danger message-red-dot">
+                                  1
+                                  <span class="visually-hidden">unread messages</span>
+                                </span></i></span> <span class="media-text ps-3">Messages</span></a>
+                        </li>
+                        <li class="nav-item mt-0 my-1 py-1 px-2 list-group-item-action rounded">
+                          <a class="nav-link hor-nav-font" href="/videos"><span><i
+                                class="fa-solid fa-video hor-nav-icon"></i></span> <span class="media-text ps-3">Videos</span></a>
+                        </li>
+                        <li class="nav-item mb-1 py-1 px-2 list-group-item-action rounded">
+                          <a class="nav-link hor-nav-font" href="/create-buttons"><span><i
+                             class="fa-solid fa-square-plus hor-nav-icon"></i></span> <span class="media-text ps-3">Create</span></a>
+                        </li>
+                        <li class="nav-item mb-1 py-1 px-2 list-group-item-action rounded media-icons media-notification-xmobile">
+                          <a class="nav-link hor-nav-font" href="/notifications"><span><i class="fa-solid fa-heart hor-nav-icon"></i></span> <span class="media-text ps-3">Notifications</span></a>
+                        </li>
+                        <li class="nav-item mb-1 py-1 ps-0 pe-2 list-group-item-action rounded media-icons media-search-xmobile">
+                            <a href="#" class="nav-link hor-nav-font mr-2 header-search-icon" title="Search" data-toggle="tooltip" data-placement="top"><span><i
+                                 class="fa-solid fa-magnifying-glass hor-nav-icon ps-2"></i></span> <span class="media-text ps-3">Search</span></a>
+                        </li>
+                        <li class="nav-item mb-1 py-1 px-2 list-group-item-action rounded">
+                          <a class="nav-link hor-nav-font" href="/profile/<%= user.username %>"><span><i
+                             class="fa-solid fa-user hor-nav-icon"></i></span> <span class="media-text ps-3">Profile</span></a>
+                        </li>
+          
+                        <!-- Menu Toggler Button -->
+                        <li class="nav-item mt-5 px-0 list-group-item-action rounded media-icons">
+                          <div class="input-group">
+                            <button class="btn w-100 px-2 text-start rounded border-0" type="button" data-bs-toggle="dropdown">
+                              <span class="nav-link hor-nav-font"><i class="fa-solid fa-bars hor-nav-icon"></i> <span class="media-text ps-3">More</span></span>
+                            </button>
+                            <ul class="dropdown-menu w-100">
+                              <li><a class="dropdown-item" href="/about-us">About Us</a></li>
+                              <li><a class="dropdown-item" href="/report-an-issue">Report an Issue</a></li>
+                              <li><form action="/logout" method="POST" class="dropdown-item">
+                                <button class="btn ps-0 py-0 w-100 text-start" type="submit">Log Out</button>
+                              </form></li>
+                            </ul>
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                 </nav>
+                </div>
+              </section>
+            </div>
+            <div class="row g-4 cources-side me-0">
+
+<!--Top NavBar of Cources On Mobile Size -->
+<section id="statusPosts">
+  <div class="justify-content-start">
+    <nav class="nav navbar-nav navbar-expand-md d-flex flex-row hide-on-disktop">
+      <a class="navbar-brand px-2 me-auto" href="">inter<span class="brand-color">connector</span></a>
+      <div class="d-inline d-flex align-items-center">
+        <!-- Search Button -->
+        <div class="media-search-bar me-2 pb-0">
+          <li class="nav-item mb-1 ps-0 pe-2 list-group-item-action rounded d-inline media-icons media-search-xmobile">
+            <a href="#" class="nav-link hor-nav-font mr-2 header-search-icon" title="Search" data-toggle="tooltip" data-placement="top">
+              <span><i class="fa-solid fa-magnifying-glass hor-nav-icon ps-2"></i></span>
+              <span class="media-text ps-3">Search</span>
+            </a>
+          </li>
+        </div>
+    
+        <!-- More Button -->
+        <li class="nav-item m-0 p-0 list-group-item-action rounded media-icons more-tab-mob position-relative">
+          <div class="input-group">
+            <button class="btn w-100 px-2 text-start rounded border-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <span class="nav-link hor-nav-font">
+                <i class="fa-solid fa-bars hor-nav-icon"></i>
+                <span class="media-text ps-3">More</span>
+              </span>
+            </button>
+            <ul class="dropdown-menu position-fixed w-auto mt-0 start-0 z-index-high">
+              <li><a class="dropdown-item" href="">About Us</a></li>
+              <li><a class="dropdown-item" href="">Report an Issue</a></li>
+              <li>
+                <form action="/logout" method="POST" class="dropdown-item">
+                  <button class="btn ps-0 py-0 w-100 text-start" type="submit">Log Out</button>
+                </form>
+              </li>
+            </ul>
+          </div>
+        </li>
+      </div>
+    </nav>
+    
+</section>
+  <%- include("includes/flash") %>
+  <%- include("./includes/subscriberProfileShared") %>
+
+  <% if (clips && clips.length > 0) { %>
+    <div class="row my-4" style="margin-left: 0;">
+      <% clips.forEach(function(clip) { %>
+        <% if (clip.media) { %>
+          <div class="col-6 col-md-4 col-lg-3 mb-4 ">
+            <a href="/clip/<%= clip._id %>" class="d-block text-decoration-none">
+              <div class="card h-100 shadow-lg rounded-3 position-relative">
+                <!-- Clip with responsive styling -->
+                <div class="position-relative clip-wrapper" style="object-fit: cover;">
+                  <video muted class="img-fluid w-100 clip-hover" style="  aspect-ratio: 9/16; object-fit: cover; height: 100%; border-radius: 9px">
+                    <source src="/<%= clip.media.path %>" type="<%= clip.media.mimetype %>">
+                    Your browser does not support the clip tag.
+                  </video>
+                  <!-- Overlay with Title, Date, and Views positioned at the bottom left -->
+                  <div class="overlay text-left">
+                    <h5 class="clip-title-overlay text-truncate" title="<%= clip.title %>"><%= clip.title %></h5>
+                    <p class="clip-meta">
+                      <small class="text-light"><%= new Date(clip.createdAt).toLocaleDateString() %></small>
+                      <span class="views-count">. <%= clip.views %> views</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+        <% } %>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <div class="alert alert-info text-center mt-3" role="alert">
+      <i class="fas fa-info-circle"></i>
+      <% if (isVisitorProfile) { %>
+        You haven't created any clips yet.
+      <% } else { %>
+        This user hasn't created any clips yet.
+      <% } %>
+    </div>
+  <% } %>
+  
+  <style>
+    /* Responsive clip wrapper to maintain aspect ratio */
+    .clip-wrapper {
+      position: relative;
+      overflow: hidden;
+      border-radius: 9px;
+      height: 400px;
+    }
+  
+    /* Overlay styling to display title, date, and views inside the video */
+    .overlay {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      color: white;
+      background: rgba(0, 0, 0, 0.6); /* Semi-transparent black background */
+      padding: 10px;
+      padding-bottom: 0;
+      border-radius: 8px;
+      text-align: left;
+      width: 90%;
+    }
+  
+    /* Title inside overlay */
+    .clip-title-overlay {
+      font-size: 1rem;
+      font-weight: bold;
+      color: white;
+      text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.7); /* Shadow for better readability */
+      margin-bottom: 5px;
+      word-wrap: break-word;
+    }
+  
+    /* Metadata inside the overlay (date & views) */
+    .clip-meta {
+      font-size: 0.875rem;
+    }
+  
+    .views-count {
+      margin-top: 5px;
+      font-size: 0.9rem;
+    }
+  
+    /* Hover autoplay effect */
+    .clip-hover {
+      transition: transform 0.3s ease;
+      border-radius: 15px;
+    }
+  
+    .clip-hover:hover {
+      transform: scale(1.05);
+    }
+  
+    /* Card styling */
+    .card {
+      border: none;
+      background-color: transparent;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Soft shadow for card */
+      object-fit: cover;
+      border-radius: 15px;
+    }
+  
+    /* Clip title wrapper styling - removed from outside the video */
+    .clip-title-wrapper {
+      display: none;
+    }
+  
+    /* Alert styling */
+    .alert {
+      font-size: 1rem;
+      border-radius: 15px;
+      padding: 12px;
+    }
+  
+    /* Media controls removal for better autoplay */
+    .clip-hover:hover::-webkit-media-controls {
+      display: none;
+    }
+  
+    /* Small timestamp styling */
+    .clip-title-wrapper small {
+      display: block;
+      margin-top: 5px;
+      font-size: 0.9rem;
+      color: #6c757d; /* Muted color for the timestamp */
+      border-radius: 15px;
+    }
+  </style>
+  
+  <script>
+    // Autoplay clip on hover without sound
+    document.querySelectorAll('.clip-hover').forEach(clip => {
+      clip.addEventListener('mouseenter', () => {
+        clip.play();
+      });
+  
+      clip.addEventListener('mouseleave', () => {
+        clip.pause();
+        clip.currentTime = 0; // Reset playback to the start
+      });
+    });
+  </script>
+  
+</div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script> 
+<script src="chat.js"></script>  <!-- Chat class definition -->
+<script src="/main-bundled.js"></script>
+</body>
+</html>

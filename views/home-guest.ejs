@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title><%= typeof(title) == "undefined"? 'Interconnector' : `${title} | interconnector` %></title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;900&family=Ubuntu&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap and Font Awesome -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/images/favicon.ico">
+  <script src="https://kit.fontawesome.com/c45016971f.js" crossorigin="anonymous"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;900&family=Ubuntu&display=swap"
+  rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,700,700i" rel="stylesheet">
+  <!-- Additional CSS for Animations -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.x.x/css/all.min.css" rel="stylesheet">
+
+
+  <script defer src="https://use.fontawesome.com/releases/v5.5.0/js/all.js" integrity="sha384-GqVMZRt5Gn7tB9D9q7ONtcp4gtHIUEW/yG7h98J7IpE3kpi+srfFyyB/04OV6pG0" crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <style>
+/* Navbar Styles */
+.navbar {
+  position: sticky;
+  top: 0;
+
+  z-index: 1000;
+  animation: pulse 2s infinite;  
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease-in-out;
+  margin-bottom: 0;
+  padding-top: 0;
+  background: linear-gradient(135deg, rgba(70, 240, 203, 0.856) 10% , rgba(0, 58, 116, 0.9) 100%);
+  color: white;
+  box-shadow: 0 5px 45px rgba(0, 86, 99, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.navbar:hover {
+  background-color: rgb(16, 43, 41);
+  background: linear-gradient(135deg, rgba(0, 77, 153, 1) 0%, rgba(0, 204, 255, 0.9) 100%);
+  box-shadow: 0 6px 20px rgba(114, 114, 114, 0.5);
+  transition: all 0.3s ease-in-out;
+}
+
+
+.navbar-brand {
+  font-family: 'Ubuntu', sans-serif;
+  font-weight: 600;
+  font-size: 2rem;
+  color: #fff;
+}
+.navbar-brand-costum {
+  font-family: 'Ubuntu', sans-serif;
+  color: #008DDA;
+  font-weight: 600;
+  font-size: 2.4rem;
+}
+
+.navbar-brand span {
+  color: #0eafff;
+  transition: color 0.3s ease-in-out;
+}
+
+.navbar-brand:hover span {
+  color: #018ef4;
+}
+
+.nav-item .btn {
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin-top: 3px;
+  margin-bottom: 3px;
+  border-radius: 20px;
+}
+
+.nav-item .btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 6px rgba(9, 21, 65, 0.2);
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  background-color: #fff;
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  padding: 20px;
+}
+
+.hero-text h1 {
+  font-size: 3rem;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.hero-text h1 span {
+  color: #00aaff;
+}
+
+.hero-text p {
+  font-size: 1.2rem;
+  margin-top: 10px;
+  color: #f0f0f0;
+}
+
+    .big-heading {
+      animation: fadeInUp 1s;
+    }
+    .btn-glow {
+      box-shadow: 0 0 15px rgba(0, 170, 255, 0.8);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 15px rgba(0, 170, 255, 0.8); }
+      50% { box-shadow: 0 0 30px rgba(0, 170, 255, 0.8); }
+    }
+
+
+    .navbar-toggler-icon {
+     background-image: url("data:image/svg+xml;charset=UTF8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath stroke='white' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+#testimonials {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  color: white;
+}
+
+.testimonial-box {
+  background: rgba(26, 168, 183, 0.506);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  text-shadow: 0px 1px 2px rgb(4, 4, 4);
+}
+
+.testimonial-box:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease-in-out;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.carousel-control-prev-icon.bg-primary,
+.carousel-control-next-icon.bg-primary {
+  background-color: rgba(0, 255, 179, 0.8);
+}
+
+.carousel-control-prev-icon:hover,
+.carousel-control-next-icon:hover {
+  background-color: rgba(0, 153, 204, 1);
+}
+  </style>
+</head>
+
+<body>
+
+
+ <!-- Navbar -->
+ <nav class="navbar navbar-expand-lg navbar-light custom-navbar">
+  <div class="container-fluid">
+    <!-- Logo -->
+    <a class="navbar-brand" href="">
+      <span class="text-dark">inter</span><span style="color: #0077cc;">connector</span>
+    </a>
+
+    <!-- Hamburger Menu -->
+    <button 
+      class="navbar-toggler" 
+      type="button" 
+      data-bs-toggle="collapse" 
+      data-bs-target="#navbarNav" 
+      aria-controls="navbarNav" 
+      aria-expanded="false" 
+      aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar Links -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto text-center">
+        <li class="nav-item">
+          <a class="btn btn-success btn-sm my-1" href="/signup">Sign Up</a>
+        </li>
+        <li class="nav-item">
+          <a class="btn btn-light btn-sm my-1" href="/login">Log In</a>
+        </li>
+      </ul>
+    </div>    
+  </div>
+</nav>
+
+<style>
+  /* Custom Navbar Styles */
+  .custom-navbar {
+    height: 60px; /* Set fixed height */
+    padding: 0 10px; /* Add horizontal padding for spacing */
+    display: flex;
+    align-items: center; /* Ensure vertical alignment */
+  }
+
+  .navbar-brand {
+    font-size: 2rem; /* Slightly smaller logo text */
+    margin-bottom: 0; /* Ensure logo aligns at the top */
+    white-space: nowrap; /* Prevent logo text wrapping */
+  }
+
+  .navbar-toggler {
+    padding: 5px 8px; /* Adjust toggler size */
+    margin-top: 0; /* Align toggler vertically */
+  }
+
+  .navbar-nav .btn {
+    margin-top: -2px; /* Minor adjustment for vertical alignment */
+  }
+
+  .btn-sm {
+    padding: 5px 10px; /* Smaller button size */
+    font-size: 0.9rem;
+  }
+
+  /* Responsive Adjustments */
+  @media (max-width: 992px) {
+    .custom-navbar {
+      height: auto; /* Allow dynamic height for smaller devices */
+      padding: 0px 10px; /* Adjust padding */
+    }
+
+    .navbar-brand {
+      font-size: 1.8rem; /* Smaller logo size for mobile */
+    }
+
+    .navbar-toggler {
+      margin: 0; /* Reset margins for toggler button */
+    }
+
+    .navbar-nav {
+      width: 100%; /* Full-width buttons on mobile */
+      margin: 5px, 0; /* Add spacing between buttons */
+    }
+    .btn {
+      margin: 5px 0; /* Add spacing between buttons */
+    }
+  }
+</style>
+
+
+<!-- Background Section -->
+<div class="hero py-3">
+  <div class="hero-text">
+    <h1 class="shadow-none welcome-animation" style="color: #8019ee; text-shadow: 0 0 15px rgba(122, 51, 137, 0.759);">WELCOME TO</h1>
+    <h2 class="navbar-brand-costum "><span class="text-dark" style="text-shadow: 0 0 15px rgba(0, 136, 255, 0.473);">inter</span><span style="text-shadow: 0 0 15px rgba(79, 79, 79, 0.645);">connector</span></h2>
+    <p class="mt-4 text-secondary">Connecting people, empowering communities.</p>
+  </div>
+</div>
+
+
+  <!-- Hero Section -->
+  <header class="text-center text-light" style="background: linear-gradient(to right, #00aaff, #00ff99); height: 100vh;">
+    <div class="container d-flex flex-column justify-content-center align-items-center h-100">
+      <h1 class="big-heading">Get Connected Through <span class="text-white"> <span class="navbar-brand-costum"><span class="text-white">inter</span><span>connector</span</span></h1>
+      <p class="lead text-secondary">Your gateway to building meaningful connections and sharing ideas.</p>
+      <a href="#features" class="btn btn-lg btn-glow mt-4">Explore Features</a>
+    </div>
+  </header>
+
+  <!-- Features Section -->
+<section id="features" class="py-5 text-center"  style="background-color: rgb(235, 235, 235);">
+  <div class="container">
+    <!-- Section Heading -->
+    <div class="row mb-5">
+      <div class="col-md-12 text-center py-5" style="background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%); color: white; border-radius: 10px;">
+        <h2 class="display-4 fw-bold">Explore Our Features</h2>
+        <p class="text-light">Discover how our platform empowers you to connect, share, and thrive in a dynamic digital space.</p>
+      </div>      
+    </div>
+    <!-- Feature Items -->
+    <div class="row g-4">
+      <!-- Connect Feature -->
+      <div class="col-md-12">
+        <div class="feature-box p-4 shadow-sm rounded">
+          <i class="fa-solid fa-circle-check fa-4x text-primary mb-3"></i>
+          <h3 class="fw-semibold">Connect</h3>
+          <p class="text-muted">Join a vibrant community of like-minded individuals and foster meaningful connections.</p>
+        </div>
+      </div>
+      <!-- Post Feature -->
+      <div class="col-md-4">
+        <div class="feature-box p-4 shadow-sm rounded">
+          <i class="fa-solid fa-share fa-4x text-purple mb-3"></i>
+          <h3 class="fw-semibold">Post</h3>
+          <p class="text-muted">Share your thoughts, images, and videos seamlessly with the community.</p>
+        </div>
+      </div>
+      <!-- Message Feature -->
+      <div class="col-md-4">
+        <div class="feature-box p-4 shadow-sm rounded">
+          <i class="fa-solid fa-comments fa-4x text-success mb-3"></i>
+          <h3 class="fw-semibold">Message</h3>
+          <p class="text-muted">Stay connected through real-time messaging and engage in meaningful conversations.</p>
+        </div>
+      </div>
+      <!-- Watch Feature -->
+      <div class="col-md-4">
+        <div class="feature-box p-4 shadow-sm rounded">
+          <i class="fa-solid fa-video fa-4x text-warning mb-3"></i>
+          <h3 class="fw-semibold">Watch</h3>
+          <p class="text-muted">Discover, upload, watch, and enjoy videos shared by the community.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+ <!-- Testimonials Section -->
+<section id="testimonials" class="bg-dark text-light py-5">
+  <div class="container text-center">
+    <!-- Section Heading -->
+    <h2 class="display-5 fw-bold mb-4">What Our Users Say</h2>
+    <p class="text-muted mb-5">Hear from our satisfied users and see how our platform has made a difference for them.</p>
+
+    <!-- Testimonials Carousel -->
+    <div id="testimonialsCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <!-- Testimonial 1 -->
+        <div class="carousel-item active">
+          <div class="testimonial-box p-4 rounded shadow">
+            <p class="fs-5 fst-italic">
+              <i class="fa-solid fa-quote-left text-primary"></i>
+              This platform has revolutionized the way I connect with people.
+              <i class="fa-solid fa-quote-right text-primary"></i>
+            </p>
+            <small class="text-light fw-semibold">- saad</small>
+          </div>
+        </div>
+        <!-- Testimonial 2 -->
+        <div class="carousel-item">
+          <div class="testimonial-box p-4 rounded shadow">
+            <p class="fs-5 fst-italic">
+              <i class="fa-solid fa-quote-left text-success"></i>
+              The best webapp for professionals looking to network and grow.
+              <i class="fa-solid fa-quote-right text-success"></i>
+            </p>
+            <small class="text-light fw-semibold">- zain</small>
+          </div>
+        </div>
+      </div>
+      <!-- Carousel Controls -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#testimonialsCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon bg-primary rounded-circle" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#testimonialsCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon bg-primary rounded-circle" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Footer -->
+  <footer class="bg-dark text-light py-4">
+    <div class="container text-center">
+      <p>&copy; 2025 Interconnector. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

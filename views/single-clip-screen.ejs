@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= typeof(title) == "undefined"? 'Interconnector' : `${title} | interconnector` %></title>
+    <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;900&family=Ubuntu&display=swap"
+    rel="stylesheet">
+
+  <!-- Css Stylesheets -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/videos.css">
+  <link rel="stylesheet" href="/main.css">
+  <link rel="icon" href="/images/favicon.ico?v=2">
+
+  <!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/c45016971f.js" crossorigin="anonymous"></script>
+
+  <!-- Bootstrap Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+    integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
+    crossorigin="anonymous"></script>
+
+
+    <!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/c45016971f.js" crossorigin="anonymous"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #fff;
+      color: #fff;
+      font-family: 'Roboto', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+  .shorts-video-container-wrapper {
+  margin: 0;
+  padding: 0;
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
+}
+
+
+
+    /* Info Bar Styling */
+    .info-bar {
+      position: absolute;
+      bottom: 70px;
+      left: 10px;
+      right: 70px;
+      z-index: 10;
+      background-color: rgba(0, 0, 0, 0.6);
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .info-bar h5 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+
+    .info-bar p {
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+
+    /* Action Buttons */
+    .action-buttons {
+      position: absolute;
+      right: 10px;
+      bottom: 250px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .action-buttons button {
+      background: none;
+      border: none;
+      color: #000;
+      margin-bottom: 0px;
+      font-size: 1.5rem;
+      transition: transform 0.3s ease, color 0.3s ease;
+      cursor: pointer;
+    }
+
+    .action-buttons button:hover {
+      transform: scale(1.2);
+      color: #2589f5;
+    }
+
+    .action-buttons p {
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+      
+      color: #000;
+    }
+
+    /* Related Clips Section */
+    .related-clips {
+      margin-top: 2rem;
+      padding: 1rem;
+    }
+
+    .related-clips h6 {
+      color: #fff;
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .related-clip-card {
+      display: flex;
+      margin-bottom: 1rem;
+      background-color: #1c1c1c;
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .related-clip-card img {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-right: 10px;
+    }
+
+    .related-clip-card .info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .related-clip-card .info a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: bold;
+    }
+
+    .related-clip-card .info p {
+      color: #aaa;
+      font-size: 0.9rem;
+      margin: 0;
+    }
+/* Ensure persistent display of title and buttons during scroll */
+.info-bar,
+  .action-buttons {
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+  }
+
+  .shorts-video-container:hover .info-bar,
+  .shorts-video-container:hover .action-buttons {
+    opacity: 1;
+  }
+
+  /* Persistent visibility for a short duration after scrolling */
+  .scrolling .info-bar,
+  .scrolling .action-buttons {
+    opacity: 1;
+    color: #000;
+  }
+
+  /* Ensure fullscreen videos maintain the 9:16 ratio */
+  video:fullscreen {
+    aspect-ratio: 9 / 16;
+    object-fit: contain
+  }
+
+  .shorts-video-container-wrapper {
+    max-height: 100vh;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+  }
+
+/* Video Container with Fixed 9:16 Aspect Ratio */
+.shorts-video-container {
+  position: relative;
+  width: 100%;
+  max-width: 400px; /* Adjust for max width */
+  aspect-ratio: 9 / 16; /* Maintain 9:16 ratio */
+  margin: 0 auto;
+  background-color: #000;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+}
+
+/* Video element to maintain the 9:16 ratio even on resizing */
+.shorts-video-container video {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 9 / 16; /* Maintain 9:16 ratio */
+  object-fit: contain;
+}
+
+/* Fade-in effect after page load */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <!-- Cources Section -->
+   <div class="home-posts w-100">
+      <div class="container p-0" style="box-shadow: none;">
+          <div class="nav-bar pt-0">
+            <section id="verNavBar">
+              <div class="col-md-3 col-sm-12 hor-nav">
+               <nav class="nav navbar-nav navbar-white ps-2">
+                <!-- Nav Brand -->
+                <a class="navbar-brand" href="/"><span class="brand-logo ps-1 text-dark"><i class="fa-solid fa-dice-d20 "></i></span> <span class="brand-name">inter<span class="brand-color">connector</span></span> </a>
+                <!-- Nav Items -->
+                <div class="row costum-row-size mx-0">
+                  <div class="col-md-12 col-sm-12  px-0">
+                    <ul class="nav navbar-nav text-start list-group costum-hover-effect h-nav-decoration">
+                      <li class="nav-item  mb-1 py-1 px-2 list-group-item-action rounded">
+                        <a class="nav-link hor-nav-font" href="/"><span><i
+                              class="fa-solid fa-house hor-nav-icon"></i></span> <span class="media-text ps-3">Home</span></a>
+                      </li>
+                      <li class="nav-item mb-1 py-1 px-2 list-group-item-action rounded media-icons">
+                        <a class="nav-link hor-nav-font" href="/messages"><span><i
+                              class="fa-brands fa-facebook-messenger hor-nav-icon position-relative">
+                              <span
+                                class="position-absolute top-0 start-75 translate-middle badge rounded-pill bg-danger message-red-dot">
+                                1
+                                <span class="visually-hidden">unread messages</span>
+                              </span></i></span> <span class="media-text ps-3">Messages</span></a>
+                      </li>
+                      <li class="nav-item mt-0 my-1 py-1 px-2 list-group-item-action rounded">
+                        <a class="nav-link hor-nav-font" href="/videos"><span><i
+                              class="fa-solid fa-video hor-nav-icon"></i></span> <span class="media-text ps-3">Cources</span></a>
+                      </li>
+                      <li class="nav-item mb-1 py-1 px-2 list-group-item-action rounded">
+                        <a class="nav-link hor-nav-font" href="/create-buttons"><span><i
+                           class="fa-solid fa-square-plus hor-nav-icon"></i></span> <span class="media-text ps-3">Create</span></a>
+                      </li>
+                      <li class="nav-item mb-1 py-1 px-2 list-group-item-action rounded media-icons media-notification-xmobile">
+                        <a class="nav-link hor-nav-font" href="/notifications"><span><i
+                           class="fa-solid fa-heart hor-nav-icon"></i></span> <span class="media-text ps-3">Notifications</span></a>
+                      </li>
+                      <li class="nav-item mb-1 py-1 px-2 list-group-item-action rounded media-icons media-search-xmobile">
+                        <a href="#" class="nav-link hor-nav-font header-search-icon" title="Search" data-toggle="tooltip" data-placement="top"><span><i
+                           class="fa-solid fa-magnifying-glass hor-nav-icon"></i></span> <span class="media-text ps-3">Search</span></a>
+                      </li>
+                      <li class="nav-item mb-1 py-1 px-2 list-group-item-action rounded">
+                        <a class="nav-link hor-nav-font" href="/profile/<%= user.username %>"><span><i
+                           class="fa-solid fa-user hor-nav-icon"></i></span> <span class="media-text ps-3">Profile</span></a>
+                      </li>
+        
+                      <!-- Menu Toggler Button -->
+                      <li class="nav-item mt-5 px-0 list-group-item-action rounded media-icons">
+                        <div class="input-group">
+                          <button class="btn w-100 px-2 text-start rounded border-0" type="button" data-bs-toggle="dropdown">
+                            <span class="nav-link hor-nav-font"><i class="fa-solid fa-bars hor-nav-icon"></i> <span class="media-text ps-3">More</span></span>
+                          </button>
+                          <ul class="dropdown-menu w-100">
+                            <li><a class="dropdown-item" href="/about-us">About Us</a></li>
+                            <li><a class="dropdown-item" href="/report-an-issue">Report an Issue</a></li>
+                            <li><form action="/logout" method="POST" class="dropdown-item">
+                              <button class="btn ps-0 py-0 w-100 text-start" type="submit">Log Out</button>
+                            </form></li>
+                          </ul>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+               </nav>
+              </div>
+            </section>
+          </div>
+          <div class="row g-4 cources-side me-0">
+
+<!--Top NavBar of Cources On Mobile Size -->
+<section id="statusPosts">
+  <div class="justify-content-start">
+      <nav class="nav navbar-nav navbar-expand-md d-flex flex-row">
+        <a class="navbar-brand  px-2 me-auto" href=""><span class="text-dark">inter</span><span class="brand-color">connector</span></a>
+        <div class="media-search-bar me-2">
+          <li class="nav-item mb-1 py-1 ps-0 pe-2 list-group-item-action rounded media-icons media-search-xmobile">
+            <a href="#" class="nav-link hor-nav-font mr-2 header-search-icon" title="Search" data-toggle="tooltip" data-placement="top"><span><i
+                 class="fa-solid fa-magnifying-glass hor-nav-icon ps-2"></i></span> <span class="media-text ps-3">Search</span></a>
+        </li>
+        </div>
+</section>
+
+  <div class="scroll-buttons d-none d-md-block">
+    <button id="scroll-up" class="btn btn-light rounded-circle shadow mb-3">
+      <i class="bi bi-chevron-up"></i>
+    </button>
+    <button id="scroll-down" class="btn btn-light rounded-circle shadow">
+      <i class="bi bi-chevron-down"></i>
+    </button>
+  </div>
+  
+  <div class="shorts-video-container-wrapper">
+    <div class="shorts-video-container">
+      <!-- Video -->
+      <video src="/<%= clip.media.path %>" autoplay loop muted controls style="border-radius: 8px;"></video>
+      
+      <!-- Info Bar -->
+      <div class="info-bar text-start">
+
+        <h5><%= clip.title %></h5>
+        <div class="d-inline d-flex align-items-start gap-2">
+          <a href="/profile/<%= clip.author.username %>" class="me-2">
+            <img src="<%= clip.author.avatar %>" alt="Profile" class="rounded-circle border" style="width: 30px; height: 30px;">
+          </a>
+          <p class="mt-1 ps-0 me-auto">
+            <a href="/profile/<%= profileUserName %>" class="text-decoration-none text-white">@<%= profileUserName %></a>
+            • <%= new Date(clip.createdDate).toLocaleDateString() %>
+          </p>
+          <% if (user && !isVisitorProfile) { %>
+            <% if (isSubscribed) { %>
+              <form action="/unSubscribe/<%= profileUserName %>" method="POST">
+                <button class="btn btn-sm btn-subscribe">Unsubscribe <i class="fas fa-user-times"></i></button>
+              </form>
+            <% } else { %>
+              <form action="/subscribe/<%= profileUserName %>" method="POST">
+                <button class="btn btn-sm btn-subscribe">Subscribe <i class="fas fa-user-plus"></i></button>
+              </form>
+            <% } %>
+          <% } %>
+        </div>
+        <p class="mb-0 pb-0"><span class="me-auto text-light fw-light"> <%= Math.floor(Math.random() * 90 + 10) %>k views </span></p>
+      </div>
+  
+      <!-- Action Buttons -->
+      <div class="action-buttons " >
+        <button><i class="bi bi-hand-thumbs-up-fill"></i></button>
+        <p>Like</p>
+        <button><i class="bi bi-chat-fill"></i></button>
+        <p>Comment</p>
+        <button><i class="bi bi-share-fill"></i></button>
+        <p>Share</p>
+        <button class="bi p-0 " data-bs-toggle="dropdown">
+          <i class="fas fa-ellipsis-v "></i>
+        </button>
+        <p>More</p>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><button class="dropdown-item">Share</button></li>
+          <li><button class="dropdown-item">Copy link</button></li>
+        </ul>
+      </div>
+    </div>
+  
+    <div class="related-clips">
+      <% relatedClips.forEach(function(clip) { %>
+        <div class="shorts-video-container mb-5">
+          <video src="/<%= clip.clipMedia %>" autoplay loop muted controls></video>
+
+           <!-- Info Bar -->
+      <div class="info-bar text-start">
+
+        <h5><%= clip.title %></h5>
+        <div class="d-inline d-flex align-items-start gap-2">
+          <a href="/profile/<%= clip.author.username %>" class="me-2">
+            <img src="<%= clip.author.avatar %>" alt="Profile" class="rounded-circle border" style="width: 30px; height: 30px;">
+          </a>
+          <p class="mt-1 ps-0 me-auto">
+            <a href="/profile/<%= clip.author.username %>" class="text-decoration-none text-white">@<%= clip.author.username %></a>
+            • <%= new Date(clip.createdDate).toLocaleDateString() %>
+          </p>
+          <% if (user && !isVisitorProfile) { %>
+            <% if (isSubscribed) { %>
+              <form action="/unSubscribe/<%= clip.author.username %>" method="POST">
+                <button class="btn btn-sm btn-subscribe">Unsubscribe <i class="fas fa-user-times"></i></button>
+              </form>
+            <% } else { %>
+              <form action="/subscribe/<%= clip.author.username %>" method="POST">
+                <button class="btn btn-sm btn-subscribe">Subscribe <i class="fas fa-user-plus"></i></button>
+              </form>
+            <% } %>
+          <% } %>
+        </div>
+        <p class="mb-0 pb-0"><span class="me-auto text-light fw-light"> <%= Math.floor(Math.random() * 90 + 10) %>k views </span></p>
+      </div>
+  
+          <div class="action-buttons " >
+            <button><i class="bi bi-hand-thumbs-up-fill"></i></button>
+            <p>Like</p>
+            <button><i class="bi bi-chat-fill"></i></button>
+            <p>Comment</p>
+            <button><i class="bi bi-share-fill"></i></button>
+            <p>Share</p>
+            <button class="bi p-0 " data-bs-toggle="dropdown">
+              <i class="fas fa-ellipsis-v "></i>
+            </button>
+            <p>More</p>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><button class="dropdown-item">Share</button></li>
+              <li><button class="dropdown-item">Copy link</button></li>
+            </ul>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+  
+  <style>
+    body {
+      background-color: #ffffff;
+      color: #fff;
+      font-family: 'Roboto', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+  .shorts-video-container-wrapper {
+  margin: 0;
+  padding: 0;
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
+}
+
+
+
+    /* Info Bar Styling */
+    .info-bar {
+      position: absolute;
+      bottom: 70px;
+      left: 10px;
+      right: 70px;
+      z-index: 10;
+      background-color: rgba(0, 0, 0, 0.6);
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .info-bar h5 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+
+    .info-bar p {
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+
+    /* Action Buttons */
+    .action-buttons {
+      position: absolute;
+      right: 10px;
+      bottom: 250px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .action-buttons button {
+      background: #b4b4b4b6;
+      border-radius: 25px;
+      height: 40px;
+      width: 40px;
+      border: none;
+      color: #000;
+      margin-bottom: 0px;
+      font-size: 1.5rem;
+      transition: transform 0.3s ease, color 0.3s ease;
+      cursor: pointer;
+    }
+
+    .action-buttons button:hover {
+      transform: scale(1.2);
+      color: #3f70a4;
+    }
+
+    .action-buttons p {
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+      
+      color: #fefefe;
+    }
+
+    /* Related Clips Section */
+    .related-clips {
+      margin-top: 2rem;
+      padding: 1rem;
+    }
+
+    .related-clips h6 {
+      color: #fff;
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .related-clip-card {
+      display: flex;
+      margin-bottom: 1rem;
+      background-color: #1c1c1c;
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .related-clip-card img {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-right: 10px;
+    }
+
+    .related-clip-card .info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .related-clip-card .info a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: bold;
+    }
+
+    .related-clip-card .info p {
+      color: #aaa;
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+ /* Subscribe Button */
+ .btn-subscribe {
+    background-color: #4CAF50; /* Vibrant green for a positive action */
+    color: #ffffff; /* White text for contrast */
+    border-radius: 12px; /* Softer edges for a modern look */
+    padding: 4px 10px;
+    font-weight: 500; /* Slightly bolder font for emphasis */
+    font-size: 14px; /* Clear and readable */
+    border: none; /* Clean, borderless design */
+    transition: all 0.3s ease-in-out; /* Smooth hover effect */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+.btn-subscribe:hover {
+    background-color: #276794; /* Slightly darker green */
+    color: #f1f1f1; /* Slight contrast on hover */
+    transform: translateY(-2px); /* Lift effect on hover */
+}
+
+/* Unsubscribe Button */
+.btn-unsubscribe {
+    background-color: #3e7185; /* Red for a critical action */
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 3px 5px;
+    font-weight: 200;
+    font-size: 10px;
+    border: none;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 4px;
+}
+
+.btn-unsubscribe:hover {
+    background-color: #25799b; /* Darker red for emphasis */
+    color: #f1f1f1;
+    transform: translateY(-2px);
+}
+
+/* Ensure persistent display of title and buttons during scroll */
+.info-bar,
+  .action-buttons {
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+  }
+
+  .shorts-video-container:hover .info-bar,
+  .shorts-video-container:hover .action-buttons {
+    opacity: 1;
+  }
+
+  /* Persistent visibility for a short duration after scrolling */
+  .scrolling .info-bar,
+  .scrolling .action-buttons {
+    opacity: 1;
+  }
+
+  /* Ensure fullscreen videos maintain the 9:16 ratio */
+  video:fullscreen {
+    aspect-ratio: 9 / 16;
+    object-fit: contain
+  }
+
+  .shorts-video-container-wrapper {
+    max-height: 100vh;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+  }
+
+/* Video Container with Fixed 9:16 Aspect Ratio */
+.shorts-video-container {
+  position: relative;
+  width: 100%;
+  max-width: 400px; /* Adjust for max width */
+  aspect-ratio: 9 / 16; /* Maintain 9:16 ratio */
+  margin: 0 auto;
+  background-color: #000;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+}
+
+/* Video element to maintain the 9:16 ratio even on resizing */
+.shorts-video-container video {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 9 / 16; /* Maintain 9:16 ratio */
+  object-fit: contain;
+}
+
+/* Fade-in effect after page load */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+
+    .scroll-buttons {
+      position: fixed;
+      left: 900px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5555;
+      opacity: 1;
+      
+    }
+  
+    .scroll-buttons button {
+      width: 50px;
+      height: 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 20px;
+      border: none;
+      background-color: #000;
+      color: #fff;
+    }
+  
+    .shorts-video-container-wrapper {
+      max-height: 100vh;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+  
+    @media (max-width: 768px) {
+      .scroll-buttons {
+        display: none;
+      }
+    }
+  </style>
+  
+  <script>
+    const wrapper = document.querySelector('.shorts-video-container-wrapper');
+    const scrollUpButton = document.getElementById('scroll-up');
+    const scrollDownButton = document.getElementById('scroll-down');
+  
+    let scrollTimeout;
+  
+    // Function to calculate the height of the video container
+    const getContainerHeight = () => {
+      const container = document.querySelector('.shorts-video-container');
+      return container ? container.offsetHeight : window.innerHeight;
+    };
+  
+    // Add "scrolling" class to show buttons and info bar briefly
+    const handleScrollVisibility = () => {
+      wrapper.classList.add('scrolling');
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(() => {
+        wrapper.classList.remove('scrolling');
+      }, 2000); // Show for 2 seconds
+    };
+  
+    // Scroll up by one container height
+    scrollUpButton.addEventListener('click', () => {
+      const containerHeight = getContainerHeight();
+      wrapper.scrollBy({
+        top: -containerHeight,
+        behavior: 'smooth',
+      });
+      handleScrollVisibility();
+    });
+  
+    // Scroll down by one container height
+    scrollDownButton.addEventListener('click', () => {
+      const containerHeight = getContainerHeight();
+      wrapper.scrollBy({
+        top: containerHeight,
+        behavior: 'smooth',
+      });
+      handleScrollVisibility();
+    });
+  
+    // Detect manual scroll and show buttons/info-bar temporarily
+    wrapper.addEventListener('scroll', handleScrollVisibility);
+  </script>
+
+<script src="/socket.io/socket.io.js"></script> 
+<script src="chat.js"></script>  <!-- Chat class definition -->
+<script src="main-bundled.js"></script>  <!-- Your main script that uses the Chat class -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

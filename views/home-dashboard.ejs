@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+    <%= typeof(title)=="undefined" ? 'Interconnector' : `${title} | interconnector` %>
+  </title>
+
+  <link rel="icon" href="/images/favicon.ico?v=2">
+
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;900&family=Ubuntu&display=swap"
+    rel="stylesheet">
+
+  <!-- Css Stylesheets -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/main.css">
+
+
+  <!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/c45016971f.js" crossorigin="anonymous"></script>
+
+  <!-- Bootstrap Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+    integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
+    crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+  <!-- Verticle Navigation Bar -->
+  <div class="container mx-0">
+    <div class="row">
+      <%- include("includes/vertical-navbar") %>
+
+        <%- include("includes/flash") %>
+
+          <section id="statusPosts">
+            <div class="col-md-6 posts-page mx-2">
+              <!-- Navbar Brand on Mobile Size -->
+              <div class="justify-content-start">
+                <nav class="nav navbar-nav navbar-expand-md">
+                  <a class="navbar-brand px-2 me-auto" href="">inter<span class="brand-color">connector</span></a>
+                  <ul class="navbar-nav ms-auto d-flex flex-row">
+                    <div class="media-search-bar">
+                      <li
+                        class="nav-item mb-1 py-1 ps-0 pe-2 list-group-item-action rounded media-icons media-search-xmobile ms-auto d-flex">
+                        <a href="#" class="nav-link hor-nav-font mr-2 header-search-icon" title="Search"
+                          data-toggle="tooltip" data-placement="top">
+                          <span><i class="fa-solid fa-magnifying-glass hor-nav-icon ps-2"></i></span> <span
+                            class="media-text ps-3">Search</span>
+                        </a>
+                      </li>
+                    </div>
+                    <li
+                      class="nav-item pt-2 px-2 list-group-item-action rounded media-icons media-notification-xmobile">
+                      <a class="nav-link hor-nav-font" href="#notification">
+                        <span><i class="fa-solid fa-heart hor-nav-icon"></i></span> <span
+                          class="media-text ps-3">Notifications</span>
+                      </a>
+                    </li>
+                    <li class="nav-item pt-2 ps-2 pe-0 me-3 list-group-item-action rounded">
+                      <a class="nav-link hor-nav-font" href="/messages">
+                        <span>
+                          <i class="fa-brands fa-facebook-messenger hor-nav-icon position-relative">
+                            <span
+                              class="position-absolute top-0 start-75 translate-middle badge rounded-pill bg-danger message-red-dot">
+                              1
+                              <span class="visually-hidden">unread messages</span>
+                            </span>
+                          </i>
+                        </span> <span class="media-text ps-3">Messages</span>
+                      </a>
+                    </li>
+                  </ul>
+                </nav>
+              </div>
+              <!-- Status -->
+              <!-- Story Tray & Story Viewer -->
+              <div class="story-container">
+                <!-- Story Tray (Carousel) -->
+                <div class="story-tray">
+                  <div class="story" data-user="User1" onclick="openStory(this)">
+                    <img src="user1.jpg" alt="User1">
+                  </div>
+                  <div class="story" data-user="User2" onclick="openStory(this)">
+                    <img src="user2.jpg" alt="User2">
+                  </div>
+                  <!-- More Stories -->
+                </div>
+              </div>
+
+              <!-- Full-Screen Story Viewer -->
+              <div class="story-viewer hidden" id="storyViewer">
+                <div class="story-content">
+                  <img id="storyImage" src="" alt="Story">
+                  <video id="storyVideo" controls></video>
+                </div>
+                <div class="story-controls">
+                  <button onclick="prevStory()">&#10094;</button>
+                  <button onclick="nextStory()">&#10095;</button>
+                </div>
+              </div>
+
+              <style>
+                .story-container {
+                  width: 100%;
+                  overflow-x: auto;
+                  white-space: nowrap;
+                  padding: 10px;
+                  background: #f8f9fa;
+                }
+
+                .story-tray {
+                  display: flex;
+                  gap: 10px;
+                }
+
+                .story {
+                  width: 60px;
+                  height: 60px;
+                  border-radius: 50%;
+                  overflow: hidden;
+                  border: 3px solid #ff4500;
+                  cursor: pointer;
+                }
+
+                .story img {
+                  width: 100%;
+                  height: 100%;
+                }
+
+                .story-viewer {
+                  position: fixed;
+                  top: 0;
+                  left: 0;
+                  width: 100%;
+                  height: 100%;
+                  background: rgba(0, 0, 0, 0.9);
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+                  flex-direction: column;
+                }
+
+                .story-content img,
+                .story-content video {
+                  max-width: 80%;
+                  max-height: 80vh;
+                }
+
+                .story-controls {
+                  position: absolute;
+                  bottom: 20px;
+                }
+
+                .story-controls button {
+                  background: rgba(255, 255, 255, 0.5);
+                  border: none;
+                  font-size: 20px;
+                  padding: 10px;
+                  cursor: pointer;
+                }
+
+                .hidden {
+                  display: none;
+                }
+              </style>
+
+              <script>
+                let stories = [
+                  { type: 'image', src: 'story1.jpg' },
+                  { type: 'video', src: 'story2.mp4' }
+                ];
+                let currentStoryIndex = 0;
+
+                function openStory(element) {
+                  let user = element.getAttribute('data-user');
+                  console.log('Opening story for', user);
+                  loadStory(0);
+                  document.getElementById('storyViewer').classList.remove('hidden');
+                }
+
+                function loadStory(index) {
+                  let viewer = document.getElementById('storyViewer');
+                  let img = document.getElementById('storyImage');
+                  let video = document.getElementById('storyVideo');
+
+                  if (stories[index].type === 'image') {
+                    img.src = stories[index].src;
+                    img.style.display = 'block';
+                    video.style.display = 'none';
+                  } else {
+                    video.src = stories[index].src;
+                    video.style.display = 'block';
+                    img.style.display = 'none';
+                  }
+                }
+
+                function nextStory() {
+                  if (currentStoryIndex < stories.length - 1) {
+                    currentStoryIndex++;
+                    loadStory(currentStoryIndex);
+                  } else {
+                    closeStoryViewer();
+                  }
+                }
+
+                function prevStory() {
+                  if (currentStoryIndex > 0) {
+                    currentStoryIndex--;
+                    loadStory(currentStoryIndex);
+                  }
+                }
+
+                function closeStoryViewer() {
+                  document.getElementById('storyViewer').classList.add('hidden');
+                }
+              </script>
+
+
+              <script src="/socket.io/socket.io.js"></script>
+              <script>
+                const socket = io();
+
+                // Listen for new stories
+                socket.on("story-updated", (story) => {
+                  addStoryToUI(story); // Function to update UI
+                });
+
+                // Listen for view updates
+                socket.on("story-viewed-update", ({ storyId, userId }) => {
+                  updateStoryViewCount(storyId, userId); // Update UI
+                });
+
+                // Emit story upload
+                function uploadStory(story) {
+                  socket.emit("new-story", story);
+                }
+
+                // Emit story view tracking
+                function markStoryAsViewed(storyId, userId) {
+                  socket.emit("story-viewed", { storyId, userId });
+                }
+              </script>
+
+              <!-- Button and functionality for highlights -->
+              <button onclick="saveToHighlights(currentStoryId)">Save to Highlights</button>
+
+              <script>
+                function saveToHighlights(storyId) {
+                  socket.emit("save-to-highlights", { storyId, userId });
+                }
+
+                socket.on("highlight-updated", ({ storyId, userId }) => {
+                  markStoryAsHighlight(storyId);
+                });
+
+                function markStoryAsHighlight(storyId) {
+                  // Add highlight badge to the story
+                  document.querySelector(`#story-${storyId}`).classList.add("highlight");
+                }
+              </script>
+
+              <!-- Setup for show viewers list -->
+              <button onclick="showViewers(currentStoryId)">👁 Viewers</button>
+
+              <div id="viewers-modal" style="display:none;">
+                <h3>Viewers</h3>
+                <ul id="viewers-list"></ul>
+              </div>
+
+              <script>
+                function showViewers(storyId) {
+                  fetch(`/get-viewers?storyId=${storyId}`)
+                    .then(response => response.json())
+                    .then(viewers => {
+                      let list = document.getElementById("viewers-list");
+                      list.innerHTML = "";
+                      viewers.forEach(user => {
+                        list.innerHTML += `<li>${user.username}</li>`;
+                      });
+                      document.getElementById("viewers-modal").style.display = "block";
+                    });
+                }
+              </script>
+
+
+              <style>
+                @media (max-width: 768px) {
+                  .story-tray {
+                    overflow-x: auto;
+                    white-space: nowrap;
+                    padding: 5px;
+                  }
+
+                  .story {
+                    width: 70px;
+                    height: 70px;
+                  }
+
+                  .story-viewer {
+                    width: 100vw;
+                    height: 100vh;
+                  }
+
+                  .story-controls {
+                    bottom: 20px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                  }
+                }
+
+
+
+                .story-viewer {
+                  transition: opacity 0.3s ease-in-out;
+                }
+
+                .story.fade-in {
+                  animation: fadeIn 0.5s ease-in;
+                }
+
+                @keyframes fadeIn {
+                  from {
+                    opacity: 0;
+                  }
+
+                  to {
+                    opacity: 1;
+                  }
+                }
+              </style>
+
+              <script>
+                function openStory(storyId) {
+                  let viewer = document.getElementById("story-viewer");
+                  viewer.classList.add("fade-in");
+                  viewer.style.display = "block";
+                }
+
+
+                const observer = new IntersectionObserver(entries => {
+                  entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                      loadStory(entry.target.dataset.storyId);
+                    }
+                  });
+                });
+
+                document.querySelectorAll(".story").forEach(story => {
+                  observer.observe(story);
+                });
+
+
+                function getCDNUrl(filename) {
+                  return `https://cdn.example.com/${filename}`;
+                }
+
+
+                function nextStory() {
+                  if (currentStoryIndex >= stories.length - 1) {
+                    document.getElementById("story-viewer").style.display = "none";
+                  } else {
+                    showStory(currentStoryIndex + 1);
+                  }
+                }
+
+
+                setInterval(() => {
+                  nextStory();
+                }, 5000);
+
+              </script>
+
+
+              <div class="container container--narrow mt-5" style="@media (min-width: 768px) {
+      .py-md-5 {
+          padding-top: 1rem !important;
+          padding-bottom: 3rem !important;
+      }
+  }">
+                <% if (posts.length) { %>
+                  <!-- Posts -->
+                  <div id="our-list" class="row justify-content-center mx-0 mt-3 mb-5">
+                    <div class="col-md-9 px-0">
+                      <% posts.forEach(post=> { %>
+                        <!-- Post -->
+                        <div class="card shadow-sm mt-3 mb-4 text-start border-start-0 border-end-0 rounded-0"
+                          style="margin-bottom: 20px;">
+                          <!-- Post Header -->
+                          <div class="card-header rounded-0">
+                            <div class="row justify-content-start">
+                              <div class="col-sm-12 px-0">
+                                <div class="card rounded-0 border-0">
+                                  <a href="#" class="text-decoration-none text-dark img-fluid">
+                                    <article class="align-items-start mx-0 d-flex flex-row align-items-center">
+                                      <div>
+                                        <a href="/profile/<%= post.author.username %>" class="ps-1">
+                                          <img src="<%= post.author.avatar %>" alt="Posted Account"
+                                            class="img-fluid rounded-circle img-thumbnail">
+                                        </a>
+                                      </div>
+                                      <div class="mt-1">
+                                        <h4>
+                                          <a href="/profile/<%= post.author.username %>"
+                                            class="text-decoration-none text-dark costum-sug-font fw-light mt-4 px-2">
+                                            <%= post.author.username %>
+                                          </a>
+
+                                        </h4>
+                                      </div>
+                                      <div>
+                                        <span class="fw-light text-secondary">
+                                          <span class="text-secondary fw-bold d-inline me-2">.</span>
+                                          <time datetime="<%= post.createdDate.toISOString() %>">
+                                            <%= post.createdDate.getMonth() + 1 %>/<%= post.createdDate.getDate() %>/<%=
+                                                  post.createdDate.getFullYear() %>
+                                          </time>
+                                        </span>
+                                      </div>
+
+                                      <% if (post) { %>
+                                        <div class="d-inline ms-auto mt-2 me-0 px-0 justify-content-end">
+                                          <% if(user && !isVisitorProfile) { %>
+                                            <form class="m-2 d-inline"
+                                              action="/removeFollow/<%= post.author.username %>" method="POST">
+                                              <button class="btn btn-unfollow btn-sm mb-2 ms-1 text-primary ms-auto"
+                                                style="background-color: none;">Unfollow </button>
+                                            </form>
+                                            <% }%>
+                                        </div>
+
+                                        <article class="d-flex flex-row-reverse align-items-center ">
+                                          <div class="dropstart pt-2">
+                                            <button class="btn dropdown border-0 pe-2 ps-0" type="button"
+                                              id="dropdownMenu2" data-bs-toggle="dropdown" aria-expanded="false">
+                                              <span><i class="fa-solid fa-ellipsis"></i></span>
+                                            </button>
+                                            <ul class="dropdown-menu text-center text-bg-dark"
+                                              area-labelledby="dropdownMenu2">
+                                              <li class="dropdown-item text-danger hor-nav-font" type="button">Share
+                                              </li>
+                                              <li class="dropdown-item text-danger hor-nav-font" type="button">Copy link
+                                              </li>
+                                            </ul>
+                                          </div>
+                                        </article>
+                                        <% } %>
+                                    </article>
+                                  </a>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+
+                          <% if (!post.media) { %>
+                            <!-- Icons and Post Content -->
+                            <div class="card-body px-0 mx-0 py-0">
+
+                              <!-- Post Title and Body -->
+                              <div class="px-2 pt-2">
+                                <h3 class="fs-5 fw-light">
+                                  <%= post.title %>
+                                </h3>
+                                <p class="small fw-light"><%- filterUserHTML(post.body) %></p>
+                              </div>
+
+                              <div class="col-md-12 p-2 pt-1 mt-2">
+                                <!-- Icons for Like, Comment, Share, and Bookmark -->
+                                <div class="d-flex align-items-center mb-3">
+                                  <!-- Like Icon -->
+                                  <button class="btn border-0 p-0 post-icon">
+                                    <i class="fa-regular fa-heart fs-4"></i>
+                                  </button>
+                                  <!-- Comment Icon -->
+                                  <button class="btn border-0 p-0 ms-3 post-icon">
+                                    <i class="fa-regular fa-comment fs-4"></i>
+                                  </button>
+                                  <!-- Share Icon -->
+                                  <button class="btn border-0 p-0 ms-3 post-icon">
+                                    <i class="fa-regular fa-paper-plane fs-4"></i>
+                                  </button>
+                                  <!-- Bookmark Icon -->
+                                  <button class="btn border-0 p-0 ms-auto post-icon">
+                                    <i class="fa-regular fa-bookmark fs-4"></i>
+                                  </button>
+                                </div>
+
+                              </div>
+                            </div>
+                            <% } %>
+
+                              <!-- Post Content -->
+                              <div class="body-content" style="line-height: 0;">
+                                <% if (post.media) { %>
+                                  <% if (post.media.mimetype.startsWith("image")) { %>
+                                    <!-- Display Image with Expand Icon -->
+                                    <div class="position-relative">
+                                      <img src="/<%= post.media.path %>" alt="<%= post.media.originalname %>"
+                                        class="img-fluid card-img-top rounded-0 border-bottom"
+                                        style="object-fit: contain; max-height: 350px;" data-bs-toggle="modal"
+                                        data-bs-target="#imageModal"
+                                        onclick="updateModalImage('<%= post.media.path %>', '<%= post.media.originalname %>')">
+                                      <span class="position-absolute bottom-0 end-0 m-2 expand-icon">
+                                        <i class="fas fa-expand text-white" data-bs-toggle="modal"
+                                          data-bs-target="#imageModal" style="cursor: pointer;"
+                                          onclick="updateModalImage('<%= post.media.path %>', '<%= post.media.originalname %>')"></i>
+                                      </span>
+                                    </div>
+                                    <% }else if (post.media.mimetype==="video/mp4" ) { %>
+                                      <!-- Display video if mimetype is mp4 -->
+                                      <video controls class="img-fluid w-100"
+                                        style="object-fit: contain; max-height: 350px;">
+                                        <source src="/<%= post.media.path %>" type="<%= post.media.mimetype %>">
+                                        Your browser does not support the video tag.
+                                      </video>
+                                      <% } %>
+                                        <% } %>
+                              </div>
+
+
+                              <!-- Modal for Fullscreen Image -->
+                              <div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel"
+                                aria-hidden="true">
+                                <div class="modal-dialog modal-fullscreen">
+                                  <div class="modal-content bg-dark overflow-hidden">
+                                    <div
+                                      class="modal-header border-0 text-center justify-content-center pe-4 your-class ms-auto mt-2 me-2"
+                                      style="z-index: 5555; color: #fff; background-color: #282d31dd; border-radius: 8px; width: 20px; height: 8px;">
+                                      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                                        aria-label="Close" style=" width: 100%x; height: 100%;"></button>
+                                    </div>
+                                    <div class="modal-body d-flex justify-content-center align-items-center p-0 pb-5">
+                                      <img id="modalImage" src="" alt="" class="img-fluid"
+                                        style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <!-- JavaScript to Update Modal Image -->
+                              <script>
+                                function updateModalImage(imagePath, imageAlt) {
+                                  // Set the image source and alt text in the modal
+                                  document.getElementById('modalImage').src = '/' + imagePath;
+                                  document.getElementById('modalImage').alt = imageAlt;
+                                }
+                              </script>
+
+                              <% if (post.media) {%>
+                                <!-- Icons and Post Content -->
+
+                                <div class="card" style="--bs-card-border-color: none;">
+                                  <div class="card-body p-2 pb-0">
+                                    <!-- Like Section -->
+                                    <div
+                                      class="like-section text-center d-flex align-items-center justify-content-start">
+                                      <!-- Heart Icon -->
+                                      <form id="like-form-<%= post._id %>" class="ms-0 d-inline f-btn"
+                                        data-post-id="<%= post._id %>">
+                                        <button type="button" class="btn border-0 p-0 post-icon like-button me-auto">
+                                          <i class="fa-heart fs-4 <% if (post.isLiked) { %>fa-solid heart-color<% } else { %>fa-regular text-muted<% } %>"
+                                            id="heart-icon-<%= post._id %>"></i>
+                                        </button>
+                                      </form>
+                                      <!-- Like Count -->
+                                      <div id="like-info-<%= post._id %>" class="mt-1 text-muted ms-2">
+                                        <!-- Like Details Link -->
+                                        <a href="#" class="like-details-link text-decoration-none"
+                                          data-bs-toggle="modal" data-bs-target="#likesModal-<%= post._id %>"
+                                          onclick="fetchLikes('<%= post._id %>')">
+                                          <span id="like-count-<%= post._id %>" class="like-count">
+                                            <strong>
+                                              <%= post.likeCount %>
+                                            </strong>
+                                          </span>
+                                          <span id="like-text-<%= post._id %>">
+                                            <%= post.likeCount===1 ? "like" : "likes" %>
+                                          </span>
+                                        </a>
+                                      </div>
+
+
+                                      <!-- Comment Icon and Count -->
+                                      <div class="d-flex align-items-center">
+                                        <button class="btn border-0 p-0 ms-3 post-icon mb-auto" data-bs-toggle="modal"
+                                          data-bs-target="#commentsModal-<%= post._id %>"
+                                          onclick="fetchComments('<%= post._id %>')">
+                                          <i
+                                            class="fa-comment fs-4 <% if (post.hasCommented) { %>fa-solid fa-comment-bold<% } else { %>fa-regular text-muted<% } %> hover-text-primary"></i>
+                                        </button>
+                                        <span id="comment-count-<%= post._id %>" class="ms-2 text-muted">
+                                          <strong>
+                                            <%= post.commentCount || 0 %>
+                                          </strong>
+                                          <%= post.commentCount===1 ? "comment" : "comments" %>
+                                        </span>
+                                      </div>
+
+                                      <!-- Comments Modal -->
+                                      <div class="modal fade" id="commentsModal-<%= post._id %>" tabindex="-1"
+                                        aria-labelledby="commentsModalLabel" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered modal-lg">
+                                          <div class="modal-content">
+                                            <div class="modal-header">
+                                              <h5 class="modal-title" id="commentsModalLabel">Comments</h5>
+                                              <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                              <!-- Comments List -->
+                                              <ul id="comments-list-<%= post._id %>" class="list-group mb-3">
+                                                <!-- Comments will be dynamically inserted here -->
+                                              </ul>
+
+                                              <!-- Add Comment Form -->
+                                              <form id="add-comment-form-<%= post._id %>" class="mt-3">
+                                                <div class="input-group">
+                                                  <input type="text" class="form-control" placeholder="Add a comment..."
+                                                    required>
+                                                  <button type="submit" class="btn btn-primary">Post</button>
+                                                </div>
+                                              </form>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+
+
+                                      <!-- <script src="/socket.io/socket.io.js"></script> -->
+                                      <script>
+                                        // const socket = io();
+
+                                        // Fetch comments for a post
+                                        async function fetchComments(postId) {
+                                          try {
+                                            const response = await fetch(`/post/${postId}/comments`);
+                                            const comments = await response.json();
+
+                                            const commentsList = document.getElementById(`comments-list-${postId}`);
+                                            commentsList.innerHTML = ""; // Clear the list
+
+                                            if (comments.length > 0) {
+                                              comments.forEach((comment) => {
+                                                addCommentToDOM(comment, postId);
+                                              });
+                                            } else {
+                                              commentsList.innerHTML = "<li class='list-group-item text-muted'>No comments yet.</li>";
+                                            }
+                                          } catch (error) {
+                                            console.error("Error fetching comments:", error);
+                                            const commentsList = document.getElementById(`comments-list-${postId}`);
+                                            commentsList.innerHTML = "<li class='list-group-item text-muted'>Failed to load comments.</li>";
+                                          }
+                                        }
+
+                                        function addCommentToDOM(comment, postId) {
+                                          const commentsList = document.getElementById(`comments-list-${postId}`);
+                                          const existingComment = commentsList.querySelector(`[data-comment-id="${comment._id}"]`);
+
+                                          // If the comment already exists, skip adding it
+                                          if (existingComment) return;
+
+                                          const commentItem = document.createElement("li");
+                                          commentItem.classList.add("list-group-item", "d-flex", "align-items-start", "text-start", "gap-3");
+                                          commentItem.setAttribute("data-comment-id", comment._id);
+
+                                          const isLongComment = comment.text.length > 150;
+                                          const displayedText = isLongComment ? comment.text.slice(0, 150) + "..." : comment.text;
+                                          const avatarUrl = comment.avatar || "https://via.placeholder.com/40"; // Fallback avatar
+
+                                          commentItem.innerHTML = `
+    <div class="d-flex align-items-start text-start gap-3 w-100" style="max-width: 800px;">
+      <!-- User Avatar -->
+      <img src="${avatarUrl}" alt="${comment.username}" class="rounded-circle border" 
+           style="width: 50px; height: 50px; object-fit: cover; flex-shrink: 0;">
+
+      <!-- Comment Content -->
+      <div class="flex-grow-1" style="max-width: calc(100% - 70px);">
+        <!-- Username and Timestamp -->
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <strong class="text-primary">${comment.username}</strong>
+          <small class="text-muted ms-2">${new Date(comment.timestamp).toLocaleString()}</small>
+        </div>
+
+        <!-- Comment Text -->
+        <p class="mb-1 comment-text" id="comment-text-${comment._id}" style="word-wrap: break-word;">${displayedText}</p>
+
+        <!-- Read More Button -->
+        ${isLongComment
+                                              ? `<button class="btn btn-link p-0 text-decoration-none text-primary me-auto" 
+                      onclick="toggleReadMore('${comment._id}', '${comment.text}')">
+                <i class="fas fa-chevron-circle-down me-1"></i>Read More
+               </button>`
+                                              : ""
+                                            }
+
+        <!-- Delete Button -->
+        ${comment.userId === "<%= user._id %>" || "<%= post.authorId %>" === "<%= user._id %>"
+                                              ? `<button class="btn btn-outline-danger btn-sm ms-auto" 
+                      onclick="deleteComment('${comment._id}', '${postId}')">
+                <i class="fas fa-trash-alt me-1"></i>Delete
+               </button>`
+                                              : ""
+                                            }
+      </div>     
+    </div>
+  `;
+
+                                          commentsList.appendChild(commentItem);
+                                        }
+
+                                        // Toggle Read More / Show Less
+                                        function toggleReadMore(commentId, fullText) {
+                                          const commentText = document.getElementById(`comment-text-${commentId}`);
+                                          const button = commentText.nextElementSibling;
+
+                                          if (button.innerText === "Read More") {
+                                            commentText.textContent = fullText;
+                                            button.innerText = "Show Less";
+                                          } else {
+                                            commentText.textContent = fullText.slice(0, 150) + "...";
+                                            button.innerText = "Read More";
+                                          }
+                                        }
+
+
+                                        // Submit new comment
+                                        document.querySelectorAll("[id^='add-comment-form-']").forEach((form) => {
+                                          form.addEventListener("submit", async (e) => {
+                                            e.preventDefault();
+                                            const postId = form.id.split("-")[3]; // Extract postId from the form ID
+                                            const text = form.querySelector("input").value; // Get the comment text
+
+                                            const newComment = {
+                                              postId,
+                                              userId: "<%= user._id %>",
+                                              username: "<%= user.username %>",
+                                              avatar: "<%= user.avatar %>",
+                                              text,
+                                            };
+
+                                            try {
+                                              const response = await fetch(`/post/${postId}/comments`, {
+                                                method: "POST",
+                                                headers: {
+                                                  "Content-Type": "application/json",
+                                                },
+                                                body: JSON.stringify(newComment),
+                                              });
+
+                                              if (response.ok) {
+                                                const comment = await response.json(); // Assuming the server returns the new comment
+                                                addCommentToDOM(comment, postId); // Add the new comment to the DOM
+
+                                                // Update the comment icon to bold
+                                                const commentIcon = document.querySelector(
+                                                  `[data-bs-target="#commentsModal-${postId}"] i`
+                                                );
+                                                if (commentIcon) {
+                                                  commentIcon.classList.remove("fa-regular"); // Remove the normal icon class
+                                                  commentIcon.classList.add("fa-solid", "fa-comment-bold"); // Add the bold icon class
+                                                }
+
+                                                form.reset(); // Clear the input field
+                                              }
+                                            } catch (error) {
+                                              console.error("Error adding comment:", error);
+                                            }
+                                          });
+                                        });
+
+                                        // Delete a comment
+                                        async function deleteComment(commentId, postId) {
+                                          try {
+                                            const response = await fetch(`/post/${postId}/comments/${commentId}`, {
+                                              method: "DELETE",
+                                            });
+
+                                            if (response.ok) {
+                                              console.log("Comment deleted successfully.");
+
+                                              // Check if the user has any other comments on the post
+                                              const commentsResponse = await fetch(`/post/${postId}/comments`);
+                                              const comments = await commentsResponse.json();
+
+                                              const hasCommented = comments.some(
+                                                (comment) => comment.userId === "<%= user._id %>"
+                                              );
+
+                                              // Update the comment icon
+                                              const commentIcon = document.querySelector(`[data-bs-target="#commentsModal-${postId}"] i`);
+                                              if (commentIcon) {
+                                                if (hasCommented) {
+                                                  commentIcon.classList.remove("fa-regular");
+                                                  commentIcon.classList.add("fa-solid", "fa-comment-bold");
+                                                } else {
+                                                  commentIcon.classList.remove("fa-solid", "fa-comment-bold");
+                                                  commentIcon.classList.add("fa-regular");
+                                                }
+                                              }
+                                            }
+                                          } catch (error) {
+                                            console.error("Error deleting comment:", error);
+                                          }
+                                        }
+
+                                        // Function to initialize comment icons and counts
+                                        function initializeCommentIcons() {
+                                          const commentIcons = document.querySelectorAll("[id^='commentsModal-'] i");
+                                          commentIcons.forEach((icon) => {
+                                            const postId = icon.closest("button").getAttribute("data-bs-target").split("-")[1];
+                                            const commentCountElement = document.getElementById(`comment-count-${postId}`);
+
+                                            // Fetch comments for the post
+                                            fetch(`/post/${postId}/comments`)
+                                              .then((response) => response.json())
+                                              .then((comments) => {
+                                                // Update the comment count
+                                                if (commentCountElement) {
+                                                  commentCountElement.innerHTML = `
+            <strong>${comments.length}</strong> ${comments.length === 1 ? "comment" : "comments"}
+          `;
+                                                }
+
+                                                // Check if the current user has commented
+                                                const hasCommented = comments.some(
+                                                  (comment) => comment.userId === "<%= user._id %>"
+                                                );
+
+                                                // Update the comment icon
+                                                if (hasCommented) {
+                                                  icon.classList.remove("fa-regular");
+                                                  icon.classList.add("fa-solid", "fa-comment-bold");
+                                                }
+                                              })
+                                              .catch((error) => console.error("Error fetching comments:", error));
+                                          });
+                                        }
+
+                                        // Call the function when the page loads
+                                        document.addEventListener("DOMContentLoaded", initializeCommentIcons);
+
+                                        // On page load, update the comment icon for each post
+                                        document.addEventListener("DOMContentLoaded", () => {
+                                          const commentIcons = document.querySelectorAll("[id^='commentsModal-'] i");
+                                          commentIcons.forEach((icon) => {
+                                            const postId = icon.closest("button").getAttribute("data-bs-target").split("-")[1];
+                                            fetch(`/post/${postId}/comments`)
+                                              .then((response) => response.json())
+                                              .then((comments) => {
+                                                const hasCommented = comments.some(
+                                                  (comment) => comment.userId === "<%= user._id %>"
+                                                );
+                                                if (hasCommented) {
+                                                  icon.classList.remove("fa-regular");
+                                                  icon.classList.add("fa-solid", "fa-comment-bold");
+                                                }
+                                              })
+                                              .catch((error) => console.error("Error fetching comments:", error));
+                                          });
+                                        });
+
+                                        // Function to update the comment count
+                                        function updateCommentCount(postId, count) {
+                                          const commentCountElement = document.getElementById(`comment-count-${postId}`);
+                                          if (commentCountElement) {
+                                            commentCountElement.innerHTML = `
+      <strong>${count}</strong> ${count === 1 ? "comment" : "comments"}
+    `;
+                                          }
+                                        }
+
+                                        // Update the comment count when a new comment is added
+                                        socket.on("new-comment", (comment) => {
+                                          addCommentToDOM(comment, comment.postId);
+
+                                          // Fetch the updated comment count
+                                          fetch(`/post/${comment.postId}/comments`)
+                                            .then((response) => response.json())
+                                            .then((comments) => {
+                                              updateCommentCount(comment.postId, comments.length);
+                                            })
+                                            .catch((error) => console.error("Error fetching comments:", error));
+                                        });
+
+                                        // Update the comment count when a comment is deleted
+                                        socket.on("delete-comment", (commentId) => {
+                                          const commentItem = document.querySelector(`[data-comment-id="${commentId}"]`);
+                                          if (commentItem) {
+                                            const postId = commentItem.closest(".modal").id.split("-")[1];
+                                            commentItem.remove();
+
+                                            // Fetch the updated comment count
+                                            fetch(`/post/${postId}/comments`)
+                                              .then((response) => response.json())
+                                              .then((comments) => {
+                                                updateCommentCount(postId, comments.length);
+                                              })
+                                              .catch((error) => console.error("Error fetching comments:", error));
+                                          }
+                                        });
+
+                                        // Live updates with WebSocket
+                                        socket.on("new-comment", (comment) => {
+                                          addCommentToDOM(comment, comment.postId);
+
+                                          // Update the comment icon to bold if the current user added the comment
+                                          if (comment.userId === "<%= user._id %>") {
+                                            const commentIcon = document.querySelector(`[data-bs-target="#commentsModal-${comment.postId}"] i`);
+                                            if (commentIcon) {
+                                              commentIcon.classList.remove("fa-regular");
+                                              commentIcon.classList.add("fa-solid", "fa-comment-bold");
+                                            }
+                                          }
+                                        });
+
+                                      </script>
+
+                                      <!-- Share Icon -->
+                                      <button class="btn border-0 p-0 ms-3 post-icon mb-auto" data-bs-toggle="modal"
+                                        data-bs-target="#shareModal">
+                                        <i class="fa-regular fa-paper-plane fs-4 text-muted hover-text-primary"
+                                          id="shareIcon"></i>
+                                      </button>
+
+
+                                      <!-- Share Modal -->
+                                      <div id="shareModal" class="modal fade" tabindex="-1"
+                                        aria-labelledby="shareModalLabel" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered">
+                                          <div class="modal-content">
+                                            <div class="modal-header">
+                                              <h5 class="modal-title">Share this Post</h5>
+                                              <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-body text-center">
+                                              <div class="input-group">
+                                                <input type="text" id="shareLink" class="form-control text-center"
+                                                  value="http://localhost:3000/post/<%= post._id %>" readonly>
+                                                <button class="btn btn-primary" id="copyBtn">
+                                                  <i class="fa-regular fa-copy"></i> Copy
+                                                </button>
+                                              </div>
+                                              <small class="text-success mt-2 d-none" id="copySuccess">Link
+                                                copied!</small>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+
+                                      <script>
+                                        document.getElementById('copyBtn').addEventListener('click', function () {
+                                          const shareLink = document.getElementById('shareLink');
+                                          shareLink.select();
+                                          shareLink.setSelectionRange(0, 99999); // For mobile devices
+
+                                          navigator.clipboard.writeText(shareLink.value).then(() => {
+                                            // Change button icon and show success message
+                                            document.getElementById('copyBtn').innerHTML = '<i class="fa-solid fa-copy"></i> Copied!';
+                                            document.getElementById('copySuccess').classList.remove('d-none');
+
+                                            // Make share icon bold
+                                            document.getElementById('shareIcon').classList.add('fw-bold', 'text-primary');
+
+                                            // Reset after 2 seconds
+                                            setTimeout(() => {
+                                              document.getElementById('copyBtn').innerHTML = '<i class="fa-regular fa-copy"></i> Copy';
+                                              document.getElementById('copySuccess').classList.add('d-none');
+                                              document.getElementById('shareIcon').classList.remove('fw-bold', 'text-primary');
+                                            }, 2000);
+                                          }).catch(err => console.error('Error copying text:', err));
+                                        });
+                                      </script>
+
+
+
+                                      <!-- Bookmark Icon -->
+                                      <button class="btn border-0 p-0 ms-auto post-icon mb-auto">
+                                        <i class="fa-regular fa-bookmark fs-4 text-muted hover-text-primary"></i>
+                                      </button>
+                                    </div>
+
+                                    <!-- Likes Modal -->
+                                    <div class="modal fade" id="likesModal-<%= post._id %>" tabindex="-1"
+                                      aria-labelledby="likesModalLabel" aria-hidden="true">
+                                      <div class="modal-dialog modal-dialog-centered">
+                                        <div class="modal-content">
+                                          <div class="modal-header">
+                                            <h5 class="modal-title" id="likesModalLabel">People Who Liked This Post</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                              aria-label="Close"></button>
+                                          </div>
+                                          <div class="modal-body">
+                                            <ul id="like-details-list-<%= post._id %>" class="list-group">
+                                              <!-- User details will be injected here -->
+                                            </ul>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+
+                                    <!-- Post Title and Body -->
+                                    <h3 class="fs-5 fw-light mt-3">
+                                      <%= post.title %>
+                                    </h3>
+                                    <p class="small fw-light"><%- filterUserHTML(post.body) %></p>
+                                  </div>
+                                  <!-- <div>
+      <form id="add-comment-form-<%= post._id %>" class="">
+        <div class="input-group">
+          <input type="text" class="form-control" placeholder="Add a comment..." required>
+          <button type="submit" class="btn btn-primary">Post</button>
+        </div>
+      </form>
+    </div> -->
+                                </div>
+                                <%}%>
+                        </div>
+                        <% }) %>
+                    </div>
+                  </div>
+                  <% } else { %>
+                    <div class="text-center my-5 p-4 rounded shadow-lg"
+                      style="background-color: #ffffff; max-width: 800px; margin: auto; border: 1px solid #dee2e6;">
+                      <h2 class="display-4 text-primary mb-3" style="font-weight: 600; letter-spacing: 1px;">Hello
+                        <strong>
+                          <%= user.username %>
+                        </strong>, your feed is empty.
+                      </h2>
+                      <p class="lead text-muted mb-4" style="font-size: 1.1rem; line-height: 1.6;">Your feed displays
+                        the latest posts from the people you follow. If you don’t have any friends to follow, that’s
+                        okay! You can use the <strong>Search</strong> feature to find content written by people with
+                        similar interests and then follow them.</p>
+                      <div class="mt-4">
+                        <a href="#"
+                          class="btn btn-lg btn-outline-primary header-search-icon header-search-icon-n px-5 py-3 rounded-pill shadow-sm"
+                          data-toggle="tooltip" data-placement="top"
+                          style="font-size: 1.2rem; font-weight: 500; transition: all 0.3s ease-in-out;">
+                          <i class="fas fa-search me-3"></i> Start Searching
+                        </a>
+                      </div>
+                    </div>
+                    <% } %>
+
+              </div>
+            </div>
+
+
+
+            <!-- JavaScript to Fetch and Display Likes -->
+            <script>
+              async function fetchLikes(postId) {
+                try {
+                  // Fetch likes data from the server
+                  const response = await fetch(`/post/${postId}/likes`, {
+                    method: "GET",
+                    headers: {
+                      "Content-Type": "application/json",
+                    },
+                  });
+
+                  if (!response.ok) {
+                    throw new Error("Network response was not ok");
+                  }
+
+                  const data = await response.json();
+                  console.log("Fetched Data:", data); // Debugging
+
+                  const likeList = document.getElementById(`like-details-list-${postId}`);
+                  likeList.innerHTML = ""; // Clear the list
+
+                  if (data.details && data.details.length > 0) {
+                    // Add each user to the likes list
+                    data.details.forEach((user) => {
+                      const listItem = document.createElement("li");
+                      listItem.classList.add("list-group-item", "d-flex", "align-items-center");
+
+                      const avatarUrl = user.avatar || "https://via.placeholder.com/40"; // Fallback avatar
+                      listItem.innerHTML = `
+            <a href="/profile/${user.username}" class="text-decoration-none d-flex align-items-center">
+              <img src="${avatarUrl}" alt="${user.username}" class="rounded-circle me-3" style="width: 40px; height: 40px;">
+              <span>${user.username}</span>
+            </a>
+          `;
+                      likeList.appendChild(listItem);
+                    });
+                  } else {
+                    // Show "No likes yet" message
+                    likeList.innerHTML = "<li class='list-group-item text-muted'>No likes yet.</li>";
+                  }
+                } catch (error) {
+                  console.error("Error fetching likes:", error);
+                  const likeList = document.getElementById(`like-details-list-${postId}`);
+                  likeList.innerHTML = "<li class='list-group-item text-muted'>Failed to load likes.</li>";
+                }
+              }
+            </script>
+
+
+            <script>
+              document.addEventListener("DOMContentLoaded", function () {
+                document.querySelectorAll('.like-button').forEach(button => {
+                  button.addEventListener('click', function () {
+                    const postId = this.closest('form').getAttribute('data-post-id');
+                    const heartIcon = document.getElementById(`heart-icon-${postId}`);
+                    const isLiked = heartIcon.classList.contains('fa-solid');
+
+                    fetch(`/post/${postId}/like`, {
+                      method: isLiked ? 'DELETE' : 'POST',
+                      headers: {
+                        'Content-Type': 'application/json',
+                      },
+                    })
+                      .then(response => response.json())
+                      .then(data => {
+                        if (data.error) {
+                          alert(data.error);
+                        } else {
+                          // Update the heart icon
+                          heartIcon.classList.toggle('fa-solid', !isLiked);
+                          heartIcon.classList.toggle('fa-regular', isLiked);
+
+                          // Update the like count
+                          document.getElementById(`like-count-${postId}`).innerText = data.likeCount;
+                          document.getElementById(`like-text-${postId}`).innerText = data.likeCount === 1 ? 'like' : 'likes';
+                        }
+                      })
+                      .catch(error => {
+                        console.error('Error:', error);
+                        alert('Unable to update like status. Please try again.');
+                      });
+                  });
+                });
+              });
+            </script>
+
+
+
+            <style>
+              /* Add this to your CSS file */
+              .fa-comment-bold {
+                font-weight: 900;
+                /* Makes the icon bold */
+              }
+
+              /* Ensure the comment text wraps properly */
+              .comment-text {
+                word-wrap: break-word;
+                white-space: pre-wrap;
+                /* Preserve line breaks */
+              }
+
+              /* Responsive adjustments for smaller screens */
+              @media (max-width: 768px) {
+                .comment-text {
+                  font-size: 14px;
+                  /* Smaller font size for mobile */
+                }
+
+                .btn-sm {
+                  font-size: 12px;
+                  /* Smaller button text for mobile */
+                }
+              }
+
+              /* Hover effect for icons */
+              .post-icon i {
+                transition: color 0.3s ease, transform 0.3s ease;
+              }
+
+              .post-icon:hover i {
+                color: #007bff !important;
+                /* Change to your preferred hover color */
+                transform: scale(1.1);
+                /* Slightly enlarge the icon on hover */
+              }
+
+              /* Heart icon color when liked */
+              .fa-solid.heart-color {
+                color: #dc3545 !important;
+                /* Red color for liked heart */
+              }
+
+              .fa-solid.heart-color:hover {
+                color: #ff0019 !important;
+                /* Red color for liked heart */
+              }
+
+              /* Hover effect for like count */
+              .like-details-link:hover {
+                text-decoration: underline;
+              }
+
+              /* Modal styling */
+              .modal-content {
+                border-radius: 10px;
+              }
+
+              .modal-header {
+                border-bottom: 1px solid #e9ecef;
+              }
+
+              .modal-title {
+                font-size: 1.25rem;
+                font-weight: 500;
+              }
+
+              .list-group-item {
+                border: none;
+                padding: 0.75rem 1.25rem;
+              }
+
+              .list-group-item:hover {
+                background-color: #f8f9fa;
+              }
+            </style>
+
+
+            <!-- Additional CSS for Styling -->
+            <style>
+              .like-details-link {
+                text-decoration: none;
+                /* Remove underline */
+                outline: none;
+                /* No outline by default */
+              }
+
+              .like-details-link:hover,
+              .like-details-link:focus {
+                outline: 1px solid #ddd;
+                /* Add outline on hover or focus */
+                outline-offset: 2px;
+                /* Space between the element and outline */
+              }
+
+
+              .list-group-item img {
+                border: 2px solid #ddd;
+                padding: 2px;
+              }
+
+              .list-group-item a {
+                font-weight: bold;
+                color: #007bff;
+              }
+
+              .list-group-item a:hover {
+                text-decoration: underline;
+              }
+
+
+              .addLike {
+                color: rgb(255, 0, 0);
+                box-shadow: 0 4px 8px rgba(255, 79, 79, 0.2);
+                outline: none;
+                transition: background-color 0.2s ease, transform 0.2s ease;
+              }
+
+              .addLike:hover {
+                color: rgba(255, 42, 42, 0.8);
+                /* Darken on hover */
+                transform: scale(1.1);
+                /* Slight zoom effect */
+              }
+
+              /* Button Hover and Focus Effects */
+              .header-search-icon-n {
+                transition: all 0.3s ease-in-out;
+              }
+
+              .header-search-icon-n:hover {
+                background-color: #007bff;
+                color: #ffffff;
+                box-shadow: 0 4px 8px rgba(0, 123, 255, 0.2);
+              }
+
+              .header-search-icon-n:focus {
+                outline: none;
+                box-shadow: 0 0 0 0.2rem rgba(38, 143, 255, 0.5);
+              }
+
+              /* Typography */
+              h2.display-4 {
+                font-size: 2.5rem;
+                line-height: 1.4;
+                letter-spacing: 0.5px;
+              }
+
+              p.lead {
+                font-size: 1.1rem;
+                font-weight: 300;
+                line-height: 1.6;
+                color: #6c757d;
+              }
+
+              /* Container Shadow */
+              .shadow-lg {
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+              }
+
+
+
+              .expand-icon {
+                background-color: rgba(0, 0, 0, 0.6);
+                /* Semi-transparent background */
+                border-radius: 50%;
+                /* Circular shape for the button */
+                padding: 0.2rem;
+                /* Smaller padding for a smaller icon */
+                transition: background-color 0.3s ease, transform 0.3s ease;
+                /* Smooth transition for hover */
+                cursor: pointer;
+                /* Pointer cursor on hover */
+                display: flex;
+                /* Center the icon */
+                align-items: center;
+                /* Center vertically */
+                justify-content: center;
+                /* Center horizontally */
+                width: 35px;
+                /* Fixed width for the circular icon */
+                height: 35px;
+                /* Fixed height for the circular icon */
+              }
+
+              /* Hover Effect for the Expand Icon */
+              .expand-icon:hover {
+                background-color: rgba(0, 0, 0, 0.8);
+                /* Darken on hover */
+                transform: scale(1.1);
+                /* Slight zoom effect */
+              }
+
+              /* Modal Styling */
+              .modal-content {
+                border-radius: 0;
+                /* Remove border radius for full effect */
+              }
+
+              /* Font Awesome icon size */
+              .expand-icon i {
+                font-size: 1.2rem;
+                /* Smaller font size for the icon */
+              }
+
+
+              @media (max-width: 768px) {
+                .your-class {
+                  position: absolute;
+                  top: 10%;
+                  right: 0%;
+                  z-index: 5555;
+                  color: #fff;
+                  background-color: #282d31dd;
+                  border-radius: 8px;
+                  width: 20px;
+                  height: 8px;
+                }
+              }
+            </style>
+
+
+
+
+            <!-- Account and Suggestion Section -->
+            <section id="accountSuggestions">
+              <div class="col-md-3 account-and-suggestion mx-0 mt-4">
+                <!-- Current Account -->
+                <div class="row px-3">
+                  <div class="col-md-12 mb-4">
+                    <a href="#" class="text-decoration-none text-dark">
+                      <div class="row justify-content-start ">
+                        <div class="col-md-9 px-0">
+                          <div class="card border-0">
+                            <a href="#" class="text-decoration-none text-dark img-fluid">
+                              <article class="align-items-start mx-0 d-flex flex-row align-items-center">
+                                <div>
+                                  <a href="/profile/<%= user.username %>" class="username-link mr-2">
+                                    <img src="<%= user.avatar %>" alt="Account-Profile"
+                                      class="img-fluid rounded-circle img-thumbnail">
+                                  </a>
+                                </div>
+
+                                <div>
+                                  <h4 class="custom-sug-font mt-2 fw-light px-2">
+                                    <a href="/profile/<%= user.username %>" class="username-link mr-2">
+                                      <%= user.username %>
+                                    </a>
+                                  </h4>
+                                </div>
+
+                                <style>
+                                  /* Customize the username link */
+                                  .username-link {
+                                    text-decoration: none;
+                                    /* Remove underline */
+                                    color: #343a40;
+                                    /* Darker font color */
+                                    font-weight: 500;
+                                    /* Slightly bolder font */
+                                  }
+
+                                  /* Optional hover effect */
+                                  .username-link:hover {
+                                    color: #000;
+                                    /* Darker on hover for better visibility */
+                                  }
+                                </style>
+
+                          </div>
+                          </article>
+                    </a>
+                  </div>
+
+                  <!-- Suggestion Follow button -->
+                  <div class="col-md-3 justify-content-center pe-0">
+                    <article class="d-flex flex-row-reverse align-items-center mt-2 pt-1">
+                      <a href="/switchAccount"
+                        class="btn btn-sm border-0 text-primary fw-light follow-hover-effect">Switch</a>
+                      <!-- <button class="btn btn-sm border-0 text-primary fw-light follow-hover-effect">Switch</button> -->
+                    </article>
+                  </div>
+                </div>
+                </a>
+              </div>
+    </div>
+    <!-- Suggestions -->
+    <ul class="list-group small mb-3 text-start">
+      <li class="list-group-item active bg-body text-secondary border-0 ps-2">Suggested for you</li>
+      <li class="list-group-item list-group-item-action mb-2 border-0">
+        <a href="#" class="text-decoration-none text-dark">
+          <div class="row justify-content-start ">
+            <div class="col-md-9 px-0">
+              <div class="card border-0">
+                <a href="#" class="text-decoration-none text-dark img-fluid">
+                  <article class="align-items-start mx-0 d-flex flex-row align-items-center">
+                    <div>
+                      <img src="/images/pexels-qaarif-12495614.jpg" alt="Suggested Account"
+                        class="img-fluid rounded-circle img-thumbnail">
+                    </div>
+                    <div>
+                      <h4 class="costum-sug-font mt-2 fw-light px-2">angela</h4>
+                    </div>
+              </div>
+              </article>
+        </a>
+  </div>
+
+  <!-- Suggestion Follow button -->
+  <div class="col-md-3 justify-content-center pe-0">
+    <article class="d-flex flex-row-reverse align-items-center mt-2">
+      <button class="btn btn-sm border-0 text-primary fw-light follow-hover-effect mt-1">Follow</button>
+    </article>
+  </div>
+  </div>
+  </a>
+  </li>
+  <li class="list-group-item list-group-item-action mb-2 border-0">
+    <a href="#" class="text-decoration-none text-dark">
+      <div class="row justify-content-start ">
+        <div class="col-md-9 px-0">
+          <div class="card border-0">
+            <a href="#" class="text-decoration-none text-dark img-fluid">
+              <article class="align-items-start mx-0 d-flex flex-row align-items-center">
+                <div>
+                  <img src="/images/default-avatar.jpg" alt="Suggested Account"
+                    class="img-fluid rounded-circle img-thumbnail">
+                </div>
+                <div>
+                  <h4 class="costum-sug-font mt-2 fw-light px-2">saad</h4>
+                </div>
+          </div>
+          </article>
+    </a>
+    </div>
+
+    <!-- Suggestion Follow button -->
+    <div class="col-md-3 justify-content-center pe-0">
+      <article class="d-flex flex-row-reverse align-items-center mt-2">
+        <button class="btn btn-sm border-0 text-primary fw-light follow-hover-effect mt-1">Follow</button>
+      </article>
+    </div>
+    </div>
+    </a>
+  </li>
+  <li class="list-group-item list-group-item-action mb-2 border-0">
+    <a href="#" class="text-decoration-none text-dark">
+      <div class="row justify-content-start ">
+        <div class="col-md-9 px-0">
+          <div class="card border-0">
+            <a href="#" class="text-decoration-none text-dark img-fluid">
+              <article class="align-items-start mx-0 d-flex flex-row align-items-center">
+                <div>
+                  <img src="/images/pexels-jorghut-3494648.jpg" alt="Suggested Account"
+                    class="img-fluid rounded-circle img-thumbnail">
+                </div>
+                <div>
+                  <h4 class="costum-sug-font mt-2 fw-light px-2">zain</h4>
+                </div>
+          </div>
+          </article>
+    </a>
+    </div>
+
+    <!-- Suggestion Follow button -->
+    <div class="col-md-3 justify-content-center pe-0">
+      <article class="d-flex flex-row-reverse align-items-center mt-2">
+        <button class="btn btn-sm border-0 text-primary fw-light follow-hover-effect mt-1">Follow</button>
+      </article>
+    </div>
+    </div>
+    </a>
+  </li>
+  <li class="list-group-item list-group-item-action mb-2 border-0">
+    <a href="#" class="text-decoration-none text-dark">
+      <div class="row justify-content-start ">
+        <div class="col-md-9 px-0">
+          <div class="card border-0">
+            <a href="#" class="text-decoration-none text-dark img-fluid">
+              <article class="align-items-start mx-0 d-flex flex-row align-items-center">
+                <div>
+                  <img src="/images/pexels-ssteenbergenn-2930934.jpg" alt="Suggested Account"
+                    class="img-fluid rounded-circle img-thumbnail">
+                </div>
+                <div>
+                  <h4 class="costum-sug-font mt-2 fw-light px-2">awais</h4>
+                </div>
+          </div>
+          </article>
+    </a>
+    </div>
+
+    <!-- Suggestion Follow button -->
+    <div class="col-md-3 justify-content-center pe-0">
+      <article class="d-flex flex-row-reverse align-items-center mt-2">
+        <button class="btn btn-sm border-0 text-primary fw-light follow-hover-effect mt-1">Follow</button>
+      </article>
+    </div>
+    </div>
+    </a>
+  </li>
+  <li class="list-group-item list-group-item-action mb-2 border-0">
+    <a href="#" class="text-decoration-none text-dark">
+      <div class="row justify-content-start ">
+        <div class="col-md-9 px-0">
+          <div class="card border-0">
+            <a href="#" class="text-decoration-none text-dark img-fluid">
+              <article class="align-items-start mx-0 d-flex flex-row align-items-center">
+                <div>
+                  <img src="/images/zanib-profile.jpg" alt="Suggested Account"
+                    class="img-fluid rounded-circle img-thumbnail">
+                </div>
+                <div>
+                  <h4 class="costum-sug-font mt-2 fw-light px-2">zanib</h4>
+                </div>
+          </div>
+          </article>
+    </a>
+    </div>
+
+    <!-- Suggestion Follow button -->
+    <div class="col-md-3 justify-content-center pe-0">
+      <article class="d-flex flex-row-reverse align-items-center mt-2">
+        <button class="btn btn-sm border-0 text-primary fw-light follow-hover-effect mt-1">Follow</button>
+      </article>
+    </div>
+    </div>
+    </a>
+  </li>
+
+  </ul>
+  </div>
+  </div>
+  </div>
+  </section>
+
+  <script src="index.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="chat.js"></script> <!-- Chat class definition -->
+  <script src="/main-bundled.js"></script>
+</body>
+
+</html>

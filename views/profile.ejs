@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= typeof(title) == "undefined"? 'Interconnector' : `${title} | interconnector` %></title>
+    <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;900&family=Ubuntu&display=swap"
+    rel="stylesheet">
+
+  <!-- Css Stylesheets -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/videos.css">
+  <link rel="stylesheet" href="/main.css">
+  <link rel="icon" href="/images/favicon.ico?v=2">
+
+  <!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/c45016971f.js" crossorigin="anonymous"></script>
+
+  <!-- Bootstrap Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+    integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
+    crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Profile Template -->
+     <div class="home-posts w-100">
+        <div class="container p-0">
+            <div class="nav-bar pt-0">
+              <section id="verNavBar">
+                <div class="col-md-3 col-sm-12 hor-nav">
+                 <nav class="nav navbar-nav navbar-white ps-2">
+                  <!-- Nav Brand -->
+                  <a class="navbar-brand" href="/"><span class="brand-logo ps-1"><i class="fa-solid fa-dice-d20 "></i></span> <span class="brand-name">inter<span class="brand-color">connector</span></span> </a>
+                  <!-- Nav Items -->
+                  <div class="row costum-row-size mx-0">
+                    <div class="col-md-12 col-sm-12  px-0">
+                      <ul class="nav navbar-nav text-start list-group costum-hover-effect h-nav-decoration">
+                        <li class="nav-item  mb-1 py-1 px-2 list-group-item-action rounded">
+                          <a class="nav-link hor-nav-font" href="/"><span><i
+                             class="fa-solid fa-house hor-nav-icon"></i></span> <span class="media-text ps-3">Home</span></a>
+                        </li>
+                        <li class="nav-item mb-1 py-1 px-2 list-group-item-action rounded media-icons">
+                          <a class="nav-link hor-nav-font" href="/messages"><span><i
+                                class="fa-brands fa-facebook-messenger hor-nav-icon position-relative">
+                                <span
+                                  class="position-absolute top-0 start-75 translate-middle badge rounded-pill bg-danger message-red-dot">
+                                  1
+                                  <span class="visually-hidden">unread messages</span>
+                                </span></i></span> <span class="media-text ps-3">Messages</span></a>
+                        </li>
+                        <li class="nav-item mt-0 my-1 py-1 px-2 list-group-item-action rounded">
+                          <a class="nav-link hor-nav-font" href="/videos"><span><i
+                                class="fa-solid fa-video hor-nav-icon"></i></span> <span class="media-text ps-3">Videos</span></a>
+                        </li>
+                        <li class="nav-item mb-1 py-1 px-2 list-group-item-action rounded">
+                          <a class="nav-link hor-nav-font" href="/create-buttons"><span><i
+                             class="fa-solid fa-square-plus hor-nav-icon"></i></span> <span class="media-text ps-3">Create</span></a>
+                        </li>
+                        <li class="nav-item mb-1 py-1 px-2 list-group-item-action rounded media-icons media-notification-xmobile">
+                          <a class="nav-link hor-nav-font" href="/notifications"><span><i class="fa-solid fa-heart hor-nav-icon"></i></span> <span class="media-text ps-3">Notifications</span></a>
+                        </li>
+                        <li class="nav-item mb-1 py-1 ps-0 pe-2 list-group-item-action rounded media-icons media-search-xmobile">
+                            <a href="#" class="nav-link hor-nav-font mr-2 header-search-icon" title="Search" data-toggle="tooltip" data-placement="top"><span><i
+                                 class="fa-solid fa-magnifying-glass hor-nav-icon ps-2"></i></span> <span class="media-text ps-3">Search</span></a>
+                        </li>
+                        <li class="nav-item mb-1 py-1 px-2 list-group-item-action rounded">
+                          <a class="nav-link hor-nav-font" href="/profile/<%= user.username %>"><span><i
+                             class="fa-solid fa-user hor-nav-icon"></i></span> <span class="media-text ps-3">Profile</span></a>
+                        </li>
+          
+                        <!-- Menu Toggler Button -->
+                        <li class="nav-item mt-5 px-0 list-group-item-action rounded media-icons">
+                          <div class="input-group">
+                            <button class="btn w-100 px-2 text-start rounded border-0" type="button" data-bs-toggle="dropdown">
+                              <span class="nav-link hor-nav-font"><i class="fa-solid fa-bars hor-nav-icon"></i> <span class="media-text ps-3">More</span></span>
+                            </button>
+                            <ul class="dropdown-menu w-100">
+                              <li><a class="dropdown-item" href="/about-us">About Us</a></li>
+                              <li><a class="dropdown-item" href="/report-an-issue">Report an Issue</a></li>
+                              <li><form action="/logout" method="POST" class="dropdown-item">
+                                <button class="btn ps-0 py-0 w-100 text-start" type="submit">Log Out</button>
+                              </form></li>
+                            </ul>
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                 </nav>
+                </div>
+              </section>
+            </div>
+            <div class="row g-4 cources-side">
+
+<!--Top NavBar of Cources On Mobile Size -->
+<section id="statusPosts">
+    <div class="justify-content-start">
+      <nav class="nav navbar-nav navbar-expand-md d-flex flex-row hide-on-disktop">
+        <a class="navbar-brand px-2 me-auto" href="">inter<span class="brand-color">connector</span></a>
+        <div class="d-inline d-flex align-items-center">
+          <!-- Search Button -->
+          <div class="media-search-bar me-2 pb-0">
+            <li class="nav-item mb-1 ps-0 pe-2 list-group-item-action rounded d-inline media-icons media-search-xmobile">
+              <a href="#" class="nav-link hor-nav-font mr-2 header-search-icon" title="Search" data-toggle="tooltip" data-placement="top">
+                <span><i class="fa-solid fa-magnifying-glass hor-nav-icon ps-2"></i></span>
+                <span class="media-text ps-3">Search</span>
+              </a>
+            </li>
+          </div>
+      
+          <!-- More Button -->
+          <li class="nav-item m-0 p-0 list-group-item-action rounded media-icons more-tab-mob position-relative">
+            <div class="input-group">
+              <button class="btn w-100 px-2 text-start rounded border-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <span class="nav-link hor-nav-font">
+                  <i class="fa-solid fa-bars hor-nav-icon"></i>
+                  <span class="media-text ps-3">More</span>
+                </span>
+              </button>
+              <ul class="dropdown-menu position-fixed w-auto mt-0 start-0 z-index-high">
+                <li><a class="dropdown-item" href="">About Us</a></li>
+                <li><a class="dropdown-item" href="">Report an Issue</a></li>
+                <li>
+                  <form action="/logout" method="POST" class="dropdown-item">
+                    <button class="btn ps-0 py-0 w-100 text-start" type="submit">Log Out</button>
+                  </form>
+                </li>
+              </ul>
+            </div>
+          </li>
+        </div>
+      </nav>
+      
+  </section>
+  <%- include("includes/flash") %>
+  <%- include("./includes/profileShared") %>
+
+  <!-- Posts Section -->
+<% if (posts && posts.length > 0) { %>
+  <div class="row my-4 pe-0">
+    <% posts.forEach(function(post) { %>
+      <div class="col-6 col-md-4 col-lg-3 mb-4">
+        <a href="/post/<%= post._id %>" class="d-block text-decoration-none">
+          <div class="card h-100 position-relative" >
+            <% if (post.media) { %>
+              <!-- Media with overlay for title and body -->
+              <div class="position-relative" style="height: 255px;">
+                <% if (post.media.mimetype.startsWith("image")) { %>
+                  <img src="/<%= post.media.path %>" alt="<%= post.media.originalname %>" class="img-fluid card-img-top" style="object-fit: cover; height: 255px;  border-radius: 6px;">
+                <% } else if (post.media.mimetype === "video/mp4") { %>
+                  <video controls class="img-fluid w-100" style="object-fit: cover; height: 255px; border-radius: 6px;">
+                    <source src="/<%= post.media.path %>" type="<%= post.media.mimetype %>">
+                    Your browser does not support the video tag.
+                  </video>
+                <% } %>
+                <!-- Overlay with text -->
+                <div class="overlay d-flex flex-column justify-content-center align-items-center">
+                  <p class="overlay-text fw-bold mb-1"><%= post.title %></p>
+                  <p class="overlay-text small mb-0"><%= post.body.slice(0, 50) %>...</p>
+                </div>
+              </div>
+            <% } else { %>
+              <!-- Default content if no media (text-only post) -->
+              <div class="card-body text-post bg-light d-flex align-items-center justify-content-center position-relative" style="height: 250px;">
+                <div class="text-center text-content">
+                  <p class="fw-bold mb-1 text-dark original-text"><%= post.title %></p>
+                  <p class="text-muted mb-0 original-text" style="font-size: 0.9rem;"><%= post.body.slice(0, 50) %>...</p>
+                </div>
+                <!-- Hover overlay for text-only posts -->
+                <div class="overlay d-flex flex-column justify-content-center align-items-center">
+                  <p class="overlay-text fw-bold mb-1"><%= post.title %></p>
+                  <p class="overlay-text small mb-0"><%= post.body.slice(0, 50) %>...</p>
+                </div>
+              </div>
+            <% } %>
+          </div>
+        </a>
+      </div>
+    <% }) %>
+  </div>
+<% } else { %>
+  <div class="alert alert-info text-center mt-3" role="alert">
+    <i class="fas fa-info-circle"></i>
+    <% if (isVisitorProfile) { %>
+      You haven't created any posts yet.
+    <% } else { %>
+      This user hasn't created any posts yet.
+    <% } %>
+  </div>
+<% } %>
+
+
+<style>
+  /* Uniform card height */
+  .card {
+    height: 100%;
+  }
+
+  /* Overlay styling */
+  .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5); /* Dim overlay */
+    color: white;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    text-align: center;
+    border-radius: 6px;
+  }
+
+  /* Hover effect on media and text-only posts */
+  .position-relative:hover .overlay {
+    opacity: 1;
+  }
+
+  /* Remove underline on link hover */
+  .text-decoration-none:hover {
+    text-decoration: none;
+  }
+
+  /* Text overlay content */
+  .overlay-text {
+    color: rgba(255, 255, 255, 0.85); /* Slightly dimmed text */
+    margin: 0;
+    padding: 0 5px;
+    border-radius: 6px;
+  }
+
+  /* Text post styling */
+  .text-post {
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+  }
+
+  /* Original text styling */
+  .original-text {
+    transition: opacity 0.3s ease;
+  }
+
+  /* Hide original text when overlay is visible */
+  .text-post:hover .original-text {
+    opacity: 0;
+  }
+
+  /* Hover overlay for text-only post */
+  .text-post:hover .overlay {
+    opacity: 1;
+    border-radius: 6px;
+  }
+</style>
+
+
+<style>
+  /* Uniform card height */
+  .card {
+    height: 100%;
+  }
+
+  /* Overlay styling */
+  .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5); /* Dim overlay */
+    color: white;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    text-align: center;
+  }
+
+  /* Hover effect on media and text-only posts */
+  .position-relative:hover .overlay {
+    opacity: 1;
+  }
+
+  /* Remove underline on link hover */
+  .text-decoration-none:hover {
+    text-decoration: none;
+  }
+
+  /* Text overlay content */
+  .overlay-text {
+    color: rgba(255, 255, 255, 0.85); /* Slightly dimmed text */
+    margin: 0;
+    padding: 0 5px;
+  }
+
+  /* Text post styling */
+  .text-post {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Hover overlay for text-only post */
+  .text-post:hover .overlay {
+    opacity: 1;
+  }
+
+  /* Ensure text content is dimmed under the overlay */
+  .text-content p {
+    margin: 0;
+    transition: color 0.3s ease;
+  }
+
+  /* Dim text under overlay on hover */
+  .text-post:hover .text-content p {
+    color: rgba(255, 255, 255, 0.7);
+  }
+</style>
+
+
+</div>
+            
+        </div>
+     </div>
+
+    <script src="/socket.io/socket.io.js"></script> 
+    <script src="chat.js"></script>  <!-- Chat class definition -->
+    <script src="/main-bundled.js"></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+    <!-- Profile Header Section -->
+<div class="row align-items-center mt-5">
+  <div class="col-md-3 text-center">
+      <img src="<%= profileAvatar %>" alt="Profile Avatar" class="rounded-circle img-thumbnail" style="width: 150px; height: 150px; object-fit: cover; border: 2px solid #f77737; margin-bottom: 4px;">
+  </div>
+  <div class="col-md-9 text-start costum-text-center-tablet ">
+      <h2 class="fw-bold mb-2 d-inline"><%= profileUserName %></h2>
+      <% if(user && !isVisitorProfile) {
+        if(isFollowing) { %>
+            <form class="m-2 d-inline f-btn" action="/removeFollow/<%= profileUserName%>" method="POST">
+              <button class="btn btn-unfollow btn-sm mb-2 ms-1">Unfollow <i class="fas fa-user-times"></i></button>
+            </form>  
+         <% }else{ %>
+            <form class="m-2 d-inline f-btn" action="/addFollow/<%= profileUserName%>" method="POST">
+              <button class="btn btn-follow btn-sm mb-2 ms-1">Follow <i class="fas fa-user-plus"></i></button>
+            </form>
+         <% } %>
+
+         <a href="/messages/<%= profileUserId %>" class="btn-message btn btn-primary mb-1">
+            Message <i class="fa-brands fa-facebook-messenger hor-nav-icon position-relative"></i>
+          </a>                
+              
+   <% }%>
+      <div class="text-muted">
+          <span><strong><%= counts.postCount%></strong> posts</span> |
+          <span><strong><%= counts.followerCount%></strong> followers</span> |
+          <span><strong><%= counts.followingCount%></strong> following</span>
+      </div>
+      <div class="text-muted mt-2"><strong>Full Name</strong> <br> Graphic designer and photographer <br> Website: <a href="https://www.abc.com" target="_blank">www.abc.com</a></div>
+  </div>
+</div>
+
+<!-- Profile Navigation for Followers and Following -->
+<div class="profile-nav nav justify-content-center pt-2 my-2  position-relative">
+  <a href="/profile/<%= profileUserName %>/followers" class="nav-item nav-link follow-btn <%= currentPage === 'followers' ? 'active' : '' %>" data-target="followers">
+      <i class="fas fa-user-friends small-icon"></i> <!-- Icon for Followers -->
+      Followers
+  </a>
+  <a href="/profile/<%= profileUserName %>/following" class="nav-item nav-link follow-btn <%= currentPage === 'following' ? 'active' : '' %>" data-target="following">
+      <i class="fas fa-user-check small-icon"></i> <!-- Icon for Following -->
+      Following
+  </a>
+</div>
+<!-- Profile Navigation for Posts and Videos -->
+<div class="profile-nav nav nav-tabs justify-content-center pt-3 mt-3 position-relative">
+  <!-- Posts Tab -->
+  <a href="/profile/<%= profileUserName %>" 
+     class="nav-item nav-link posts-btn <%= currentPage === 'posts' ? 'active' : '' %> rounded-bottom" 
+     data-target="posts">
+      <i class="fas fa-pencil-alt small-icon"></i> <!-- Icon for Posts -->
+      Posts
+  </a>
+
+  <!-- Videos Tab -->
+  <a href="/profile/<%= profileUserName %>/videos" 
+     class="nav-item nav-link posts-btn <%= currentPage === 'videos' ? 'active' : '' %> rounded-bottom" 
+     data-target="videos">
+      <i class="fas fa-video small-icon"></i> <!-- Icon for Videos -->
+      Videos
+  </a>
+
+   <!-- Clips Tab -->
+   <a href="/profile/<%= profileUserName %>/clips" 
+    class="nav-item nav-link posts-btn <%= currentPage === 'clips' ? 'active' : '' %> rounded-bottom" 
+    data-target="clips">
+    <i class="fas fa-film small-icon"></i> <!-- Icon for Clips -->
+     Clips
+ </a>
+</div>
+
+
+<style>
+  /* Profile Navigation Styling */
+  .profile-nav {
+      padding: 5px;
+  }
+
+  .profile-nav .follow-btn {
+      background-color: #007bff; /* Base blue color */
+      color: #fff; /* White text color */
+      border: 1px solid #0056b3; /* Darker blue border */
+      padding: 10px 15px;
+      border-radius: 30px;
+      box-shadow: none;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      display: flex;
+      align-items: center;
+      margin: 0 5px; /* Space between buttons */
+  }
+
+  .profile-nav .follow-btn.active {
+      background-color: #0056b3; /* Darker blue for active state */
+      color: #fff; /* White text on active */
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Subtle shadow for depth */
+  }
+
+  .profile-nav .follow-btn:hover {
+      background-color: #004085; /* Darker blue on hover */
+      color: #fff; /* Keep text color white */
+  }
+
+  .profile-nav .posts-btn {
+      background-color: #f8f9fa; /* Light gray background */
+      color: #495057; /* Darker text color */
+      font-weight: 600;
+      padding: 10px 15px; /* Smaller button size */
+      border: none;
+      border-radius: 30px;
+      transition: color 0.3s ease, background-color 0.3s ease;
+      margin: 0 5px; /* Space between buttons */
+      display: flex;
+      align-items: center;
+  }
+
+  .profile-nav .posts-btn.active {
+      color: #fff; /* White text color */
+      background-color: #6c757d; /* Gray background */
+      box-shadow: 0 4px 10px rgba(38, 38, 38, 0.3);
+  }
+
+  .profile-nav .posts-btn:hover {
+      color: #010101; /* Hover text color to white */
+      background-color: #e2e6ea; /* Light gray on hover */
+  }
+
+  .small-icon {
+      font-size: 1rem;
+      margin-right: 5px;
+      color: inherit;
+  }
+
+ /* Follow Button */
+.btn-follow {
+    background-color: #274556; /* Muted teal for professionalism and calmness */
+    color: #ffffff; /* Clean, high-contrast text */
+    border-radius: 10px; /* Modern rounded edges */
+    padding: 4px 10px; /* Comfortable padding for usability */
+    font-weight: 400; /* Bold text for clarity */
+    font-size: 14px; /* Modern, readable font size */
+    border: none; /* Minimalist design */
+    transition: all 0.3s ease; /* Smooth transitions */
+    box-shadow: 0 4px 10px rgba(11, 63, 250, 0.538); /* Subtle shadow for depth */
+    cursor: pointer; /* Pointer cursor for interactivity */
+}
+
+.btn-follow:hover {
+    background-color: #007ca2; /* Slightly darker teal for hover */
+    color: #ffffff; /* Soft off-white text for contrast */
+    transform: translateY(-2px); /* Subtle lift effect */
+    box-shadow: 0 6px 14px rgba(143, 181, 184, 0.4); /* Enhanced hover shadow */
+}
+
+/* Unfollow Button */
+.btn-unfollow {
+    background-color: #587078; /* Muted mauve for a professional and non-aggressive tone */
+    color: #ffffff;
+    border-radius: 13px;
+    padding: 4px 10px;
+    font-weight: 400;
+    font-size: 14px;
+    border: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(120, 88, 111, 0.3); /* Subtle depth */
+    cursor: pointer;
+}
+
+.btn-unfollow:hover {
+    background-color: #435663; /* Deeper mauve for hover */
+    color: #F4E9EE; /* Soft off-white for contrast */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(81, 70, 98, 0.4); /* Enhanced hover shadow */
+}
+
+/* Message Button */
+.btn-message {
+    background-color: #00d59c; /* A professional blue for communication */
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 6px 10px;
+    font-weight: 500;
+    font-size: 18px;
+    border: none;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-message:hover {
+    background-color: #0056b3; /* Darker blue for hover */
+    color: #f9f9f9;
+    transform: translateY(-2px);
+}
+
+  @media (max-width: 768px) {
+    .costum-text-center-tablet {
+      text-align: center !important;
+    }
+
+    .f-btn {
+      display: block !important; /* Or set a specific desired value like block or none */
+    }
+  }
+</style>
+

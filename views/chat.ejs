@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= typeof(title) == "undefined"? 'Interconnector' : `${title} | interconnector` %></title>
+       <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;900&family=Ubuntu&display=swap"
+    rel="stylesheet">
+
+  <!-- Css Stylesheets -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/messages.css">
+  <link rel="stylesheet" href="/main.css">
+  <link rel="icon" href="/images/favicon.ico?v=2">
+
+  <!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/c45016971f.js" crossorigin="anonymous"></script>
+
+  <!-- Bootstrap Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+    integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
+    crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-bar pt-0">
+            <section id="verNavBar">
+                <div class="col-md-3 col-sm-12 hor-nav">
+                 <nav class="nav navbar-nav navbar-white">
+                  <!-- Nav Brand -->
+                  <a class="navbar-brand" href="/"><span class="brand-logo ps-1"><i class="fa-solid fa-dice-d20 "></i></span> <span class="brand-name">inter<span class="brand-color">connector</span></span> </a>
+                  <!-- Nav Items -->
+                  <div class="row costum-row-size mx-0">
+                    <div class="col-md-12 col-sm-12  px-0">
+                      <ul class="nav navbar-nav text-start list-group costum-hover-effect h-nav-decoration">
+                        <li class="nav-item  mb-1 py-1 px-2 list-group-item-action rounded">
+                          <a class="nav-link hor-nav-font" href="/"><span><i
+                             class="fa-solid fa-house hor-nav-icon"></i></span> <span class="media-text ps-3">Home</span></a>
+                        </li>
+                        <li class="nav-item mb-1 py-1 px-2 list-group-item-action rounded media-icons">
+                          <a class="nav-link hor-nav-font" href="/messages"><span><i
+                                class="fa-brands fa-facebook-messenger hor-nav-icon position-relative">
+                                <span
+                                  class="position-absolute top-0 start-75 translate-middle badge rounded-pill bg-danger message-red-dot">
+                                  1
+                                  <span class="visually-hidden">unread messages</span>
+                                </span></i></span> <span class="media-text ps-3">Messages</span></a>
+                        </li>
+                        <li class="nav-item my-1 py-1 px-2 list-group-item-action rounded">
+                          <a class="nav-link hor-nav-font" href="/videos"><span><i
+                                class="fa-solid fa-video hor-nav-icon"></i></span> <span class="media-text ps-3">Cources</span></a>
+                        </li>
+                        <li class="nav-item mb-1 py-1 px-2 list-group-item-action rounded">
+                          <a class="nav-link hor-nav-font" href="/create-post"><span><i
+                             class="fa-solid fa-square-plus hor-nav-icon"></i></span> <span class="media-text ps-3">Create</span></a>
+                        </li>
+                        <li class="nav-item mb-1 py-1 px-2 list-group-item-action rounded media-icons media-notification-xmobile">
+                          <a class="nav-link hor-nav-font" href="/notifications"><span><i class="fa-solid fa-heart hor-nav-icon"></i></span> <span class="media-text ps-3">Notifications</span></a>
+                        </li>
+                        <li class="nav-item mb-1 py-1 ps-0 pe-2 list-group-item-action rounded media-icons media-search-xmobile">
+                            <a href="#" class="nav-link hor-nav-font mr-2 header-search-icon" title="Search" data-toggle="tooltip" data-placement="top"><span><i
+                                 class="fa-solid fa-magnifying-glass hor-nav-icon ps-2"></i></span> <span class="media-text ps-3">Search</span></a>
+                        </li>
+                        <li class="nav-item mb-1 py-1 px-2 list-group-item-action rounded">
+                          <a class="nav-link hor-nav-font" href="/profile/<%= user.username %>"><span><i
+                             class="fa-solid fa-user hor-nav-icon"></i></span> <span class="media-text ps-3">Profile</span></a>
+                        </li>
+          
+                        <!-- Menu Toggler Button -->
+                        <li class="nav-item mt-5 px-0 list-group-item-action rounded media-icons">
+                          <div class="input-group">
+                            <button class="btn w-100 px-2 text-start rounded border-0" type="button" data-bs-toggle="dropdown">
+                              <span class="nav-link hor-nav-font"><i class="fa-solid fa-bars hor-nav-icon"></i> <span class="media-text ps-3">More</span></span>
+                            </button>
+                            <ul class="dropdown-menu w-100">
+                              <li><a class="dropdown-item" href="/about-us">About Us</a></li>
+                              <li><a class="dropdown-item" href="/report-an-issue">Report an Issue</a></li>
+                              <li><form action="/logout" method="POST" class="dropdown-item">
+                                <button class="btn ps-0 py-0 w-100 text-start" type="submit">Log Out</button>
+                              </form></li>
+                            </ul>
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                 </nav>
+                </div>
+              </section>
+        </div>
+        <div class="left-side">
+            <div>
+                <h4 class="header custom-sug-font mb-0 fw-light px-2 user-name">
+                  <a href="/profile/<%= user.username %>" class="username-link mr-2 ps-2"><%= user.username %></a>
+                </h4>
+              </div>
+                  
+                  <style>
+                    /* Customize the username link */
+                    .username-link {
+                      text-decoration: none; /* Remove underline */
+                      color: #343a40; /* Darker font color */
+                      font-weight: 600; /* Slightly bolder font */
+                    }
+                  
+                    /* Optional hover effect */
+                    .username-link:hover {
+                      color: #000; /* Darker on hover for better visibility */
+                    }
+                  </style>
+
+            <!-- search -->
+            <div class="search-chat">
+                <div>
+                    <input type="text" placeholder="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+            </div>
+
+            <!-- Add New Icon -->
+            <!-- <div class="add-new">
+                <div class="add-icon">
+                    <a href="add new.html"><i class="fa-regular fa-square-plus hor-nav-icon"></i></a>
+                    
+                </div>
+            </div> -->
+            <!-- Chat List -->
+             <div class="chat-list">
+                <a class="active-chat" href="/chat/<%= targetUser.username %>">
+                    <div class="block active">
+                      <div class="imgbx">
+                        <img class="cover" src="<%= targetUser.avatar %>" alt="<%= targetUser.username %> Avatar">
+                      </div>
+                      <div class="details">
+                        <div class="list-head">
+                          <h4><%= targetUser.username %></h4>
+                          <p class="time">4:09 pm</p>
+                        </div>
+                        <div class="message-p">
+                          <p>Aslam O Alikum</p>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                  
+              
+                
+
+                  <div class="block unread">
+                    <div class="imgbx">
+                        <img class="cover" src="/images/Logo deepseek.gif">
+                    </div>
+                    <div class="details">
+                        <div class="list-head">
+                            <h4>Pleiades AI</h4>
+                            <p class="time">12:35 pm</p>
+                        </div>
+                        <div class="message-p">
+                            <p>Hy, how can i assist you today?</p>
+                            <b>1</b>
+                        </div>
+                    </div>
+                </div>
+
+             </div>
+        </div>
+        <div id="rightSide" class="right-side">
+          <div class="header">
+              <div class="img-text">
+                <div class="user-img">
+                  <img class="cover" src="<%= targetUser.avatar %>" alt="<%= targetUser.username %> Avatar">
+                </div>
+                <h4 class="text-start"><%= targetUser.username %> <br> <span>active</span></h4>
+              </div>
+              <ul class="nav-icons">
+                <i class="fa-solid fa-magnifying-glass hor-nav-icon"></i>
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+              </ul>
+            </div>
+            
+           <!-- chatbox -->
+<div class="chat-box" id="chat"></div>
+<form id="chatForm" onsubmit="sendMessage(event)">
+  <div class="chat-box-input">
+    <input
+      class="text-area"
+      type="text"
+      id="messageInput"
+      placeholder="Type a message..."
+      autocomplete="off"
+    />
+    <button type="submit" class="send-button btn">Send</button>
+  </div>
+</form>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+  const socket = io();
+
+  document.querySelector("#messageInput").focus()
+
+  // Load previous messages on connection
+  const senderId = '<%= session.user._id %>';
+  const receiverId = '<%= targetUser._id %>';
+
+  socket.emit('loadMessages', { senderId, receiverId });
+
+  // Display previous messages with correct delete options
+socket.on('previousMessages', (messages) => {
+  const chatBox = document.getElementById('chat');
+  chatBox.innerHTML = ''; // Clear existing messages
+  messages.forEach((message) => {
+    const messageDiv = document.createElement('div');
+    messageDiv.classList.add('message');
+    messageDiv.classList.add(
+      message.sender === senderId ? 'my-message' : 'friend-message'
+    );
+    messageDiv.dataset.id = message._id;
+
+    // Dynamically display delete options
+    const deleteOptions = message.sender === senderId
+      ? `<button class="delete-btn">Delete</button>`
+      : `<button class="delete-btn">Delete</button>`;
+
+    messageDiv.innerHTML = `
+      <p>
+        ${message.text}
+        <span>${new Date(message.time).toLocaleString()}</span>
+        ${deleteOptions}
+      </p>
+    `;
+
+    chatBox.appendChild(messageDiv);
+  });
+  chatBox.scrollTop = chatBox.scrollHeight;
+});
+
+  // Send new messages
+  document.getElementById('chatForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = document.getElementById('messageInput').value;
+    socket.emit('sendMessage', { senderId, receiverId, text });
+    document.getElementById('messageInput').value = '';
+  });
+
+  // Receive new messages in real-time
+  socket.on('receiveMessage', (message) => {
+    const chatBox = document.getElementById('chat');
+    const messageDiv = document.createElement('div');
+    messageDiv.classList.add('message');
+    messageDiv.classList.add(
+      message.sender === senderId ? 'my-message' : 'friend-message'
+    );
+    messageDiv.dataset.id = message._id;
+
+    messageDiv.innerHTML = `
+      <p>
+        ${message.text}
+        <span>${new Date(message.time).toLocaleString()}</span>
+        ${message.sender === senderId || message.receiver === senderId ? '<button class="delete-btn">Delete</button>' : ''}
+      </p>
+    `;
+
+    chatBox.appendChild(messageDiv);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  });
+
+  // // Handle delete message
+  // document.getElementById('chat').addEventListener('click', (e) => {
+  //   if (e.target.classList.contains('delete-btn')) {
+  //     const messageId = e.target.closest('.message').dataset.id;
+  //     socket.emit('deleteMessage', { messageId, userId: senderId });
+  //   }
+  // });
+
+  socket.on('messageDeleted', ({ messageId }) => {
+  const messageDiv = document.querySelector(`.message[data-id="${messageId}"]`);
+  if (messageDiv) {
+    messageDiv.remove();
+  }
+});
+
+// Real-time message deletion for receiver only
+socket.on('messageDeletedForReceiver', ({ messageId }) => {
+  const messageDiv = document.querySelector(`.message[data-id="${messageId}"]`);
+  if (messageDiv) {
+    messageDiv.querySelector('p').innerText = 'This message has been deleted for you.';
+    const deleteBtn = messageDiv.querySelector('.delete-btn');
+    if (deleteBtn) deleteBtn.remove();
+  }
+});
+
+// Real-time message deletion for sender only
+socket.on('messageDeletedForSender', ({ messageId }) => {
+  const messageDiv = document.querySelector(`.message[data-id="${messageId}"]`);
+  if (messageDiv) {
+    messageDiv.remove();
+  }
+});
+
+
+// Display errors emitted from the server
+socket.on('error', (errorMessage) => {
+  alert(errorMessage); // Optionally, use a toast notification for better UX
+  console.error(errorMessage);
+});
+
+
+
+</script>
+
+
+<script>
+  // Handle context menu for delete options
+document.getElementById('chat').addEventListener('click', (e) => {
+  if (e.target.classList.contains('delete-btn')) {
+    const messageDiv = e.target.closest('.message');
+    const messageId = messageDiv.dataset.id;
+    const isSender = messageDiv.classList.contains('my-message');
+
+    // Remove existing menu if already open
+    const existingMenu = e.target.parentElement.querySelector('.delete-menu');
+    if (existingMenu) {
+      existingMenu.remove();
+      return;
+    }
+
+    // Create delete options menu
+    const menu = document.createElement('div');
+    menu.classList.add('delete-menu');
+    menu.innerHTML = `
+      <button data-type="deleteForMe">Delete for Me</button>
+      ${isSender ? '<button data-type="deleteForEveryone">Delete for Everyone</button>' : ''}
+    `;
+
+    // Append menu and set event listener
+    e.target.parentElement.appendChild(menu);
+
+    menu.addEventListener('click', (event) => {
+      const deleteType = event.target.dataset.type;
+      if (deleteType) {
+        socket.emit('deleteMessage', { messageId, userId: senderId, deleteType });
+        menu.remove();
+      }
+    });
+  }
+});
+
+  // Real-time message deletion for everyone
+  socket.on('messageDeleted', ({ messageId }) => {
+    const messageDiv = document.querySelector(`.message[data-id="${messageId}"]`);
+    if (messageDiv) messageDiv.remove();
+  });
+
+  // Real-time message deletion for receiver only
+  socket.on('messageDeletedForReceiver', ({ messageId }) => {
+    const messageDiv = document.querySelector(`.message[data-id="${messageId}"]`);
+    if (messageDiv) {
+      messageDiv.querySelector('p').innerText = 'This message has been deleted for you.';
+      const deleteBtn = messageDiv.querySelector('.delete-btn');
+      if (deleteBtn) deleteBtn.remove(); // Optionally hide the delete button
+    }
+  });
+</script>
+
+<script>
+  // Hide "Delete for Everyone" after 30 minutes
+document.getElementById('chat').addEventListener('contextmenu', (e) => {
+  if (e.target.classList.contains('delete-btn')) {
+    const messageDiv = e.target.closest('.message');
+    const messageTime = new Date(messageDiv.dataset.time); // Assume timestamp is stored in `data-time`
+    const currentTime = new Date();
+    const timeElapsed = (currentTime - messageTime) / (60 * 1000);
+
+    // Hide "Delete for Everyone" if time elapsed exceeds 30 minutes
+    if (timeElapsed > 30) {
+      const menu = e.target.parentElement.querySelector('.delete-menu');
+      if (menu) {
+        const deleteForEveryoneOption = menu.querySelector('[data-type="deleteForEveryone"]');
+        if (deleteForEveryoneOption) deleteForEveryoneOption.remove();
+      }
+    }
+  }
+});
+
+</script>
+
+
+<style>
+  /* Delete menu styles */
+  .delete-menu {
+    position: absolute;
+    top: -5px;
+    right: 30px;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    z-index: 10;
+  }
+
+  .delete-menu button {
+    display: block;
+    width: 100%;
+    padding: 5px;
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+
+  .delete-menu button:hover {
+    background: #f0f0f0;
+  }
+</style>
+
+
+<style>
+  .chat-box {
+    position: relative;
+    width: 100%;
+    height: calc(100% - 120px);
+    padding: 20px;
+    overflow-y: auto;
+  }
+
+  .message {
+    display: flex;
+    margin: 5px 0;
+    position: relative;
+  }
+
+  .my-message {
+    justify-content: flex-end;
+  }
+
+  .my-message p {
+    background: #37b6ff;
+    color: white;
+    padding: 12px;
+    border-radius: 10px;
+    border-top-right-radius: 0;
+    max-width: 65%;
+    position: relative;
+  }
+
+  .friend-message {
+    justify-content: flex-start;
+  }
+
+  .friend-message p {
+    background: #d3d1d1;
+    color: black;
+    padding: 12px;
+    border-radius: 10px;
+    border-top-left-radius: 0;
+    max-width: 65%;
+    position: relative;
+  }
+
+  .delete-btn {
+    position: absolute;
+    top: 15;
+    right: 3.3rem;
+    background: rgb(74, 102, 97);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    display: none;
+    padding: 3px;
+    font-size: 0.8em;
+  }
+
+  .message:hover .delete-btn {
+    display: block;
+    position: absolute;
+    top: 15;
+    right: 3.3rem;
+  }
+</style>
+
+
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script> 
+    <script src="chat.js"></script>  <!-- Chat class definition -->
+    <script src="/main-bundled.js"></script>
+</body>
+</html>

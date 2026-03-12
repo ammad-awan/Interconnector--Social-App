@@ -1,0 +1,65 @@
+<section id="verNavBar">
+    <div class="col-md-3 col-sm-12 hor-nav">
+      <nav class="nav navbar-nav navbar-white">
+        <!-- Nav Brand -->
+        <a class="navbar-brand" href="/"><span class="brand-logo"><i class="fa-solid fa-dice-d20 "></i></span> <span
+            class="brand-name">inter<span class="brand-color">connector</span></span> </a>
+        <!-- Nav Items -->
+        <div class="row costum-row-size mx-0">
+          <div class="col-md-12 col-sm-12 pt-2 px-0">
+            <ul class="nav navbar-nav text-start list-group costum-hover-effect h-nav-decoration">
+              <li class="nav-item  mb-1 py-1 px-2 list-group-item-action rounded">
+                <a class="nav-link hor-nav-font" href="/"><span><i
+                   class="fa-solid fa-house hor-nav-icon"></i></span> <span class="media-text ps-3">Home</span></a>
+              </li>
+              <li id="message-icon" class="nav-item mb-1 py-1 px-2 list-group-item-action rounded media-icons">
+                <a class="nav-link hor-nav-font" href="/messages"><span><i
+                      class="fa-brands fa-facebook-messenger hor-nav-icon position-relative">
+                      <span
+                        class="position-absolute top-0 start-75 translate-middle badge rounded-pill bg-danger message-red-dot">
+                        1
+                        <span class="visually-hidden">unread messages</span>
+                      </span></i></span> <span class="media-text ps-3">Messages</span></a>
+              </li>
+              <li class="nav-item mt-0 my-1 py-1 px-2 list-group-item-action rounded">
+                <a class="nav-link hor-nav-font" href="/videos"><span><i
+                      class="fa-solid fa-video hor-nav-icon"></i></span> <span class="media-text ps-3">Videos</span></a>
+              </li>
+              <li class="nav-item mb-1 py-1 px-2 list-group-item-action rounded">
+                <a class="nav-link hor-nav-font" href="/create-buttons"><span><i
+                   class="fa-solid fa-square-plus hor-nav-icon"></i></span> <span class="media-text ps-3">Create</span></a>
+              </li>
+              <li class="nav-item mb-1 py-1 px-2 list-group-item-action rounded media-icons media-notification-xmobile">
+                <a class="nav-link hor-nav-font" href="/notifications"><span><i class="fa-solid fa-heart hor-nav-icon"></i></span> <span class="media-text ps-3">Notifications</span></a>
+              </li>
+              <li class="nav-item mb-1 py-1 ps-0 pe-2 list-group-item-action rounded media-icons media-search-xmobile">
+                  <a href="#" class="nav-link hor-nav-font mr-2 header-search-icon" title="Search" data-toggle="tooltip" data-placement="top"><span><i
+                       class="fa-solid fa-magnifying-glass hor-nav-icon ps-2"></i></span> <span class="media-text ps-3">Search</span></a>
+              </li>
+              <li class="nav-item mb-1 py-1 px-2 list-group-item-action rounded">
+                <a class="nav-link hor-nav-font" href="/profile/<%= user.username %>"><span><i
+                   class="fa-solid fa-user hor-nav-icon"></i></span> <span class="media-text ps-3">Profile</span></a>
+              </li>
+
+              <!-- Menu Toggler Button -->
+              <li class="nav-item mt-4 px-0 list-group-item-action rounded media-icons">
+                <div class="input-group">
+                  <button class="btn w-100 px-2 text-start rounded border-0" type="button" data-bs-toggle="dropdown">
+                    <span class="nav-link hor-nav-font"><i class="fa-solid fa-bars hor-nav-icon"></i> <span class="media-text ps-3">More</span></span>
+                  </button>
+                  <ul class="dropdown-menu w-100">
+                    <li><a class="dropdown-item" href="/about-us">About Us</a></li>
+                    <li><a class="dropdown-item" href="/report-an-issue">Report an Issue</a></li>
+                    <li><form action="/logout" method="POST" class="dropdown-item">
+                      <button class="btn ps-0 py-0 w-100 text-start" type="submit">Log Out</button>
+                    </form></li>
+                  </ul>
+                </div>
+              </li>  
+            </ul>
+          </div>
+        </div>
+
+      </nav>
+    </div>
+  </section>

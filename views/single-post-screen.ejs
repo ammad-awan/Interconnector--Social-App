@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof(title) == "undefined"? 'Interconnector' : `${title} | interconnector` %></title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;900&family=Ubuntu&display=swap"
+    rel="stylesheet">
+
+  <!-- Css Stylesheets -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/main.css">
+  <link rel="icon" href="/images/favicon.ico?v=2">
+
+  <!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/c45016971f.js" crossorigin="anonymous"></script>
+
+  <!-- Bootstrap Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+    integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
+    crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+  <!-- Verticle Navigation Bar -->
+  <div class="container mx-0">
+    <div class="row">
+      <%- include("includes/vertical-navbar") %>
+
+      <!-- Status and Posts Section -->
+      <section id="statusPosts">
+        <div class="col-md-6 posts-page mx-2">
+          <!-- Navbar Brand on Mobile Size -->
+          <div class="justify-content-start">
+            <nav class="nav navbar-nav navbar-expand-md ">
+              <a class="navbar-brand px-2 me-auto" href="">inter<span class="brand-color">connector</span></a>
+              <div class="media-search-bar">
+                <form class="d-flex pt-2 ms-auto">
+                  <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                  <button class="btn btn-outline-dark btn-sm" type="submit">Search</button>
+                </form>
+              </div>
+              <ul class="navbar-nav ms-auto d-flex flex-row">
+                <li class="nav-item pt-2 px-2 list-group-item-action rounded media-notification-xmobile">
+                  <a class="nav-link hor-nav-font" href="/notifications"><span><i
+                        class="fa-regular fa-heart hor-nav-icon"></i></span> <span
+                      class="media-text ps-3">Notifications</span></a>
+                </li>
+                <li class="nav-item pt-2 ps-2 pe-0 me-3 list-group-item-action rounded">
+                  <a class="nav-link hor-nav-font" href="/messages"><span><i
+                        class="fa-brands fa-facebook-messenger hor-nav-icon position-relative">
+                        <span
+                          class="position-absolute top-0 start-75 translate-middle badge rounded-pill bg-danger message-red-dot">
+                          1
+                          <span class="visually-hidden">unread messages</span>
+                        </span></i></span> <span class="media-text ps-3">Messages</span></a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+         
+
+          <%- include("includes/flash") %>
+
+          <!-- Posts -->
+          <div id="our-list" class="row justify-content-center mx-0 my-3">
+            <div class="col-md-9-costum px-0">
+              <!-- Post 1 -->
+              <div class="card shadow-sm mb-4 text-start border-start-0 border-end-0 rounded-0">
+                <!-- Post Header -->
+                <div class="card-header rounded-0">
+                  <div class="row justify-content-start ">
+                    <div class="col-sm-12 px-0">
+                      <div class="card rounded-0 border-0">
+                        <a href="#" class="text-decoration-none text-dark img-fluid">
+                          <article class="align-items-start mx-0 d-flex flex-row align-items-center">
+                            <div>
+                              <a href="/profile/<%= post.author.username %>" class="ps-1">
+                              <img src="<%= post.author.avatar %>" alt="Posted Account"
+                                class="img-fluid rounded-circle img-thumbnail">
+                              </a>
+                            </div>
+                            <div class="mt-1">
+                              <h4 class=""><a href="/profile/<%= post.author.username %>" class="text-decoration-none text-dark costum-sug-font fw-light mt-4  px-2"><%= post.author.username %></a>
+                            </div>
+                            <div>
+                              <span class="text-secondary fw-bold d-inline me-2">.</span>
+                              <span class="fw-light text-secondary"><time datetime=""><%= post.createdDate.getMonth() + 1 %> / <%= post.createdDate.getDate() %> / <%= post.createdDate.getFullYear() %></time></span>
+                            </div>
+                            <div class="d-inline ms-auto mt-2 pe-2 me-0 px-0 justify-content-end ">
+                              <% if(user && !isVisitorProfile) {
+                                if(isFollowing) { %>
+                                    <form class="m-2 d-inline f-btn mx-0" action="/removeFollow/<%= profileUserName%>" method="POST">
+                                      <button class="btn text-primary btn-sm mb-2 ms-auto pe-2" style="background-color: none;">Unfollow </button>
+                                    </form>  
+                                 <% }else{ %>
+                                    <form class="m-2 d-inline f-btn mx-0" action="/addFollow/<%= profileUserName%>" method="POST">
+                                      <button class="btn text-primary btn-sm mb-2 ms-auto pe-2" style="background-color: none;">Follow </button>
+                                    </form>
+                             <% } 
+                            }%>
+                            </div>
+                            <!-- Post Toggler button -->
+
+                            <% if(post.isVisitorOwner) { %>
+                              <span class="pt-2">
+                                  
+                                 
+                              </span>
+                              
+                            
+                            <article class="d-flex flex-row-reverse align-items-center ">
+                              <div class="dropstart pt-2">
+                                <button class="btn dropdown border-0 pe-2 ps-0" type="button" id="dropdownMenu2"
+                                  data-bs-toggle="dropdown" aria-expanded="false">
+                                  <span class=""><i class="fa-solid fa-ellipsis"></i></span>
+                                </button>
+                                <ul class="dropdown-menu text-center text-bg-dark" area-labelledby="dropdownMenu2">
+                                  <a href="/post/<%= post._id %>/edit" class="text-primary mr-2 text-decoration-none" data-toggle="tooltip" data-placement="top" title="Edit"><li class="dropdown-item text-danger hor-nav-font" type="button">Edit</li></a>
+                                  
+                                  <form class="btn d-inline text-decoration-none w-100 p-0" action="/post/<%= post._id %>/delete" method="POST">
+                                    <button class="btn p-0 border-0 bg-transparent delete-post-button text-danger text-decoration-none w-100" data-toggle="tooltip" data-placement="top" title="Delete"><li class="dropdown-item text-danger hor-nav-font" type="button">Delete</li></button>
+                                  </form>
+                                  <!-- <li class="dropdown-item text-danger hor-nav-font" type="button">Report</li> -->
+                                  <li class="dropdown-item text-danger hor-nav-font" type="button">Share</li>
+                                  <li class="dropdown-item text-danger hor-nav-font" type="button">Copy link</li>
+                                </ul>
+                              </div>
+                            </article>
+                          <% } else { %>
+                            <article class="d-flex flex-row-reverse align-items-center ">
+                              <div class="dropstart pt-2">
+                                <button class="btn dropdown border-0 pe-2 ps-0" type="button" id="dropdownMenu2"
+                                  data-bs-toggle="dropdown" aria-expanded="false">
+                                  <span class=""><i class="fa-solid fa-ellipsis"></i></span>
+                                </button>
+                                <ul class="dropdown-menu text-center text-bg-dark" area-labelledby="dropdownMenu2">
+                                  <!-- <li class="dropdown-item text-danger hor-nav-font" type="button">Report</li> -->
+                                  <li class="dropdown-item text-danger hor-nav-font" type="button">Share</li>
+                                  <li class="dropdown-item text-danger hor-nav-font" type="button">Copy link</li>
+                                </ul>
+                              </div>
+                            </article>
+                         <% } %>
+                      </div>
+                      </article>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <%if (!post.media) { %>
+
+                <!-- Post Title and Body -->
+                  <div class="px-2 pt-2 pb-0">
+                    <h3 class="fs-5 fw-light"><%= post.title %></h3>
+                    <p class="small fw-light"><%- filterUserHTML(post.body) %></p>
+                  </div>
+                  <!-- Icons and Post Content -->
+                  <div class="card-body px-0 mx-0 py-0">
+       
+                   <div class="col-md-12 p-2 pt-1">
+                     <!-- Icons for Like, Comment, Share, and Bookmark -->
+                     <div class="d-flex align-items-center mb-3">
+                       <!-- Like Icon -->
+                       <button class="btn border-0 p-0 post-icon">
+                         <i class="fa-regular fa-heart fs-4"></i>
+                       </button>
+                       <!-- Comment Icon -->
+                       <button class="btn border-0 p-0 ms-3 post-icon">
+                         <i class="fa-regular fa-comment fs-4"></i>
+                       </button>
+                       <!-- Share Icon -->
+                       <button class="btn border-0 p-0 ms-3 post-icon">
+                         <i class="fa-regular fa-paper-plane fs-4"></i>
+                       </button>
+                       <!-- Bookmark Icon -->
+                       <button class="btn border-0 p-0 ms-auto post-icon">
+                         <i class="fa-regular fa-bookmark fs-4"></i>
+                       </button>
+                     </div>
+                 
+        <%}%>            
+             
+
+    <!-- For image or video -->
+<div class="body-content">
+  <% if (post.media) { %>
+    <% if (post.media.mimetype.startsWith("image")) { %>
+      <!-- Display Image with Expand Icon -->
+      <div class="position-relative">
+        <img src="/<%= post.media.path %>" 
+             alt="<%= post.media.originalname %>" 
+             class="img-fluid card-img-top rounded-0 border-bottom" 
+             style="object-fit: contain; max-height: 350px;" 
+             data-bs-toggle="modal" 
+             data-bs-target="#imageModal">
+
+        <!-- Expand Icon Overlay -->
+        <span class="position-absolute bottom-0 end-0 m-2 expand-icon">
+          <i class="fas fa-expand text-white" data-bs-toggle="modal" data-bs-target="#imageModal" style="cursor: pointer;"></i>
+        </span>
+      </div>
+
+      <!-- Modal for Fullscreen Image -->
+      <div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-fullscreen">
+          <div class="modal-content bg-dark overflow-hidden">
+            <div class="modal-header border-0">
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body d-flex justify-content-center align-items-center p-0 pb-5">
+              <img src="/<%= post.media.path %>" 
+                   alt="<%= post.media.originalname %>" 
+                   class="img-fluid" 
+                   style="max-width: 100%; max-height: 100%; object-fit: contain;">
+            </div>
+          </div>
+        </div>
+      </div>
+
+    <% } else if (post.media.mimetype === "video/mp4") { %>
+      <!-- Display video if mimetype is mp4 -->
+      <video controls class="img-fluid w-100" style="object-fit: contain; max-height: 350px;">
+        <source src="/<%= post.media.path %>" type="<%= post.media.mimetype %>">
+        Your browser does not support the video tag.
+      </video>
+    <% } %>
+  <% } %>
+</div>
+
+
+   <%if (post.media) { %>
+             <!-- Icons and Post Content -->
+             <div class="card-body px-0 mx-0 py-0 pt-2">
+  
+              <div class="col-md-12 p-2 pt-1">
+                <!-- Icons for Like, Comment, Share, and Bookmark -->
+                <div class="d-flex align-items-center mb-3">
+                  <!-- Like Icon -->
+                  <button class="btn border-0 p-0 post-icon">
+                    <i class="fa-regular fa-heart fs-4"></i>
+                  </button>
+                  <!-- Comment Icon -->
+                  <button class="btn border-0 p-0 ms-3 post-icon">
+                    <i class="fa-regular fa-comment fs-4"></i>
+                  </button>
+                  <!-- Share Icon -->
+                  <button class="btn border-0 p-0 ms-3 post-icon">
+                    <i class="fa-regular fa-paper-plane fs-4"></i>
+                  </button>
+                  <!-- Bookmark Icon -->
+                  <button class="btn border-0 p-0 ms-auto post-icon">
+                    <i class="fa-regular fa-bookmark fs-4"></i>
+                  </button>
+                </div>
+            
+              
+
+   
+    <!-- Post Title and Body -->
+    <h3 class="fs-5 fw-light"><%= post.title %></h3>
+    <p class="small fw-light"><%- filterUserHTML(post.body) %></p>
+  </div>
+  <%}%> 
+</div>
+</div>
+            </div>
+          </div>
+          
+<!--             
+          </div>
+        </div>
+    </div> -->
+    </section>
+
+    <!-- Additional CSS for Styling -->
+<style>
+  .expand-icon {
+    background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent background */
+    border-radius: 50%; /* Circular shape for the button */
+    padding: 0.2rem; /* Smaller padding for a smaller icon */
+    transition: background-color 0.3s ease, transform 0.3s ease; /* Smooth transition for hover */
+    cursor: pointer; /* Pointer cursor on hover */
+    display: flex; /* Center the icon */
+    align-items: center; /* Center vertically */
+    justify-content: center; /* Center horizontally */
+    width: 35px; /* Fixed width for the circular icon */
+    height: 35px; /* Fixed height for the circular icon */
+  }
+
+  /* Hover Effect for the Expand Icon */
+  .expand-icon:hover {
+    background-color: rgba(0, 0, 0, 0.8); /* Darken on hover */
+    transform: scale(1.1); /* Slight zoom effect */
+  }
+
+  /* Modal Styling */
+  .modal-content {
+    border-radius: 0; /* Remove border radius for full effect */
+  }
+
+  /* Font Awesome icon size */
+  .expand-icon i {
+    font-size: 1.2rem; /* Smaller font size for the icon */
+  }
+</style>
+
+
+    <!-- Account and Suggestion Section -->
+    <section id="accountSuggestions">
+      <div class="col-md-3 account-and-suggestion mx-0 mt-4">
+        <!-- Current Account -->
+        <div class="row px-3">
+          <div class="col-md-12 mb-4">
+            <a href="#" class="text-decoration-none text-dark">
+              <div class="row justify-content-start ">
+                <div class="col-md-9 px-0">
+                  <div class="card border-0">
+                    <a href="#" class="text-decoration-none text-dark img-fluid">
+                      <article class="align-items-start mx-0 d-flex flex-row align-items-center">
+                        <div>
+                          <img src="<%= user.avatar %>" alt="Account-Profile"
+                            class="img-fluid rounded-circle img-thumbnail">
+                        </div>
+                        
+                        <div>
+                          <h4 class="custom-sug-font mt-2 fw-light px-2">
+                            <a href="/profile/<%= user.username %>" class="username-link mr-2"><%= user.username %></a>
+                          </h4>
+                        </div>
+                        
+                        <style>
+                          /* Customize the username link */
+                          .username-link {
+                            text-decoration: none; /* Remove underline */
+                            color: #343a40; /* Darker font color */
+                            font-weight: 500; /* Slightly bolder font */
+                          }
+                        
+                          /* Optional hover effect */
+                          .username-link:hover {
+                            color: #000; /* Darker on hover for better visibility */
+                          }
+                        </style>
+                        
+                  </div>
+                  </article>
+            </a>
+          </div>
+
+          <!-- Suggestion Follow button -->
+          <div class="col-md-3 justify-content-center pe-0">
+            <article class="d-flex flex-row-reverse align-items-center mt-2 pt-1">
+              <a href="/switchAccount" class="btn btn-sm border-0 text-primary fw-light follow-hover-effect">Switch</a>
+              <!-- <button class="btn btn-sm border-0 text-primary fw-light follow-hover-effect">Switch</button> -->
+            </article>
+          </div>
+        </div>
+        </a>
+      </div>
+  </div>
+  <!-- Suggestions -->
+  <ul class="list-group small mb-3 text-start">
+    <li class="list-group-item active bg-body text-secondary border-0 ps-2">Suggested for you</li>
+    <li class="list-group-item list-group-item-action mb-2 border-0">
+      <a href="#" class="text-decoration-none text-dark">
+        <div class="row justify-content-start ">
+          <div class="col-md-9 px-0">
+            <div class="card border-0">
+              <a href="#" class="text-decoration-none text-dark img-fluid">
+                <article class="align-items-start mx-0 d-flex flex-row align-items-center">
+                  <div>
+                    <img src="/images/pexels-qaarif-12495614.jpg" alt="Suggested Account"
+                      class="img-fluid rounded-circle img-thumbnail">
+                  </div>
+                  <div>
+                    <h4 class="costum-sug-font mt-2 fw-light px-2">angela</h4>
+                  </div>
+            </div>
+            </article>
+      </a>
+      </div>
+
+      <!-- Suggestion Follow button -->
+      <div class="col-md-3 justify-content-center pe-0">
+        <article class="d-flex flex-row-reverse align-items-center mt-2">
+          <button class="btn btn-sm border-0 text-primary fw-light follow-hover-effect mt-1">Follow</button>
+        </article>
+      </div>
+      </div>
+      </a>
+    </li>
+    <li class="list-group-item list-group-item-action mb-2 border-0">
+      <a href="#" class="text-decoration-none text-dark">
+        <div class="row justify-content-start ">
+          <div class="col-md-9 px-0">
+            <div class="card border-0">
+              <a href="#" class="text-decoration-none text-dark img-fluid">
+                <article class="align-items-start mx-0 d-flex flex-row align-items-center">
+                  <div>
+                    <img src="/images/default-avatar.jpg" alt="Suggested Account"
+                      class="img-fluid rounded-circle img-thumbnail">
+                  </div>
+                  <div>
+                    <h4 class="costum-sug-font mt-2 fw-light px-2">saad</h4>
+                  </div>
+            </div>
+            </article>
+      </a>
+      </div>
+
+      <!-- Suggestion Follow button -->
+      <div class="col-md-3 justify-content-center pe-0">
+        <article class="d-flex flex-row-reverse align-items-center mt-2">
+          <button class="btn btn-sm border-0 text-primary fw-light follow-hover-effect mt-1">Follow</button>
+        </article>
+      </div>
+      </div>
+      </a>
+    </li>
+    <li class="list-group-item list-group-item-action mb-2 border-0">
+      <a href="#" class="text-decoration-none text-dark">
+        <div class="row justify-content-start ">
+          <div class="col-md-9 px-0">
+            <div class="card border-0">
+              <a href="#" class="text-decoration-none text-dark img-fluid">
+                <article class="align-items-start mx-0 d-flex flex-row align-items-center">
+                  <div>
+                    <img src="/images/pexels-jorghut-3494648.jpg" alt="Suggested Account"
+                      class="img-fluid rounded-circle img-thumbnail">
+                  </div>
+                  <div>
+                    <h4 class="costum-sug-font mt-2 fw-light px-2">zain</h4>
+                  </div>
+            </div>
+            </article>
+      </a>
+      </div>
+
+      <!-- Suggestion Follow button -->
+      <div class="col-md-3 justify-content-center pe-0">
+        <article class="d-flex flex-row-reverse align-items-center mt-2">
+          <button class="btn btn-sm border-0 text-primary fw-light follow-hover-effect mt-1">Follow</button>
+        </article>
+      </div>
+      </div>
+      </a>
+    </li>
+    <li class="list-group-item list-group-item-action mb-2 border-0">
+      <a href="#" class="text-decoration-none text-dark">
+        <div class="row justify-content-start ">
+          <div class="col-md-9 px-0">
+            <div class="card border-0">
+              <a href="#" class="text-decoration-none text-dark img-fluid">
+                <article class="align-items-start mx-0 d-flex flex-row align-items-center">
+                  <div>
+                    <img src="/images/pexels-ssteenbergenn-2930934.jpg" alt="Suggested Account"
+                      class="img-fluid rounded-circle img-thumbnail">
+                  </div>
+                  <div>
+                    <h4 class="costum-sug-font mt-2 fw-light px-2">awais</h4>
+                  </div>
+            </div>
+            </article>
+      </a>
+      </div>
+
+      <!-- Suggestion Follow button -->
+      <div class="col-md-3 justify-content-center pe-0">
+        <article class="d-flex flex-row-reverse align-items-center mt-2">
+          <button class="btn btn-sm border-0 text-primary fw-light follow-hover-effect mt-1">Follow</button>
+        </article>
+      </div>
+      </div>
+      </a>
+    </li>
+    <li class="list-group-item list-group-item-action mb-2 border-0">
+      <a href="#" class="text-decoration-none text-dark">
+        <div class="row justify-content-start ">
+          <div class="col-md-9 px-0">
+            <div class="card border-0">
+              <a href="#" class="text-decoration-none text-dark img-fluid">
+                <article class="align-items-start mx-0 d-flex flex-row align-items-center">
+                  <div>
+                    <img src="/images/zanib-profile.jpg" alt="Suggested Account"
+                      class="img-fluid rounded-circle img-thumbnail">
+                  </div>
+                  <div>
+                    <h4 class="costum-sug-font mt-2 fw-light px-2">zanib</h4>
+                  </div>
+            </div>
+            </article>
+      </a>
+      </div>
+
+      <!-- Suggestion Follow button -->
+      <div class="col-md-3 justify-content-center pe-0">
+        <article class="d-flex flex-row-reverse align-items-center mt-2">
+          <button class="btn btn-sm border-0 text-primary fw-light follow-hover-effect mt-1">Follow</button>
+        </article>
+      </div>
+      </div>
+      </a>
+    </li>
+
+  </ul>
+  </div>
+  </div>
+  </div>
+  </section>
+
+  <script src="index.js"></script>
+  <script src="/socket.io/socket.io.js"></script> 
+  <script src="chat.js"></script>  <!-- Chat class definition -->
+  <script src="/main-bundled.js"></script>
+</body>
+
+</html>

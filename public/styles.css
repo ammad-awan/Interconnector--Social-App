@@ -1,0 +1,546 @@
+body {
+    font-family: 'Montserrat';
+    text-align: center;
+}
+
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Montserrat';
+    font-weight: bold;
+}
+
+p {
+    color: #8f8f8f;
+}
+
+/* Logo Color */
+.logo-color {
+    color: #008DDA;
+}
+
+/* Headings */
+
+.big-heading {
+    font-family: 'Montserrat';
+    font-weight: bold;
+    font-size: 2.5rem;
+    line-height: 1.5;
+
+}
+
+.section-heading {
+    font-size: 3rem;
+    line-height: 1.5;
+}
+
+/* Sections */
+.colored-section {
+    background-color: black;
+    color: #fff;
+
+}
+
+.white-section {
+    background-color: #fff;
+}
+
+/* Container Fluid */
+.container-fluid {
+    padding: 7% 15%;
+}
+
+/* Navigation Bar */
+.navbar {
+    margin-bottom: 4.5rem;
+    padding: 0;
+    background-color: black;
+}
+
+
+.navbar-brand {
+    font-family: 'Ubuntu', sans-serif;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.brand-color {
+    color: #008DDA;
+}
+
+.nav-item {
+    padding: 0 18px;
+}
+
+.nav-link {
+    font-size: 1.2rem;
+    font-family: 'Montserrat';
+    font-weight: lighter;
+}
+.costum-dropdown-menu{
+    position: relative;
+    background: #fff;
+    margin-left: 0;
+    top: 0;
+    height: 51vh;
+    padding: 0 5px;
+    --bs-dropdown-min-width: 10rem;
+}
+
+
+/* Buttons */
+.download-button {
+    margin: 7% 3% 5% 0;
+}
+
+/* Title */
+
+#title .container-fluid {
+   
+    padding: 0.5% 3% 3%;
+    text-align: left;
+}
+.banner-holder{
+    background-size: cover;
+    background-position: bottom;
+    color: #fff;
+}
+
+/* Features padding and icon */
+#features {
+    position: relative;
+
+}
+
+.feature-title {
+    font-size: 1.5rem;
+}
+
+.feature-box {
+    padding: 4.5%;
+}
+
+.icon {
+    margin-bottom: 1rem;
+    color: #005b41cf;
+}
+
+.icon:hover {
+    color: #005B41;
+}
+
+/* Testimonials Section */
+#testimonials {
+    background-color: rgba(0, 0, 0, 0.715);
+}
+
+.testimonial-text {
+    font-size: 3rem;
+    line-height: 1.5;
+}
+
+.testimonial-image {
+    width: 60px;
+    height: 60px;
+    border-radius: 100%;
+    margin: 20px;
+}
+
+/* Press Section */
+#press {
+    background-color: rgba(0, 0, 0, 0.715);
+    padding-bottom: 3%;
+}
+
+.press-icon {
+    width: 15%;
+    margin: 20px 20px 50px;
+}
+
+/* Pricing Section */
+#pricing {
+    padding: 100px;
+}
+
+.price-text {
+    font-size: 3rem;
+    line-height: 1.5;
+}
+
+.pricing-column {
+    padding: 3% 2%;
+
+}
+
+@media (max-width: 1034px) {
+    #title .container-fluid {
+        text-align: center;
+    }
+
+    .title-img {
+        width: 60%;
+        transform: rotate(0);
+        position: static;
+        margin-left: 0;
+    }
+}
+
+
+
+/* Nav Items Layout */
+/* @media () {
+    .navbar-expand-sm {}
+} */
+
+
+/* Footer-Section */
+.footer-icon {
+    margin: 20px 10px;
+}
+
+/* Main Page */
+
+/* Verticle Nav Bar Section */
+#verNavBar .costum-row-size{
+    margin-top: 1.5rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+}
+.hor-nav {
+    position: fixed;
+    width: 19%;
+    border-right: 1px solid black;
+    height: 100%;
+    padding-top: 1.5rem;
+}
+.brand-logo{
+    display: none;
+    font-size: 1.5rem;
+}
+.brand-logo:hover{
+    transform: scale(1.1);
+}
+
+.hor-nav-icon {
+    font-size: 1.4rem;
+}
+
+.hor-nav-icon:hover {
+    transform: scale(1.1);
+}
+
+.hor-nav-font {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.hor-nav-font:hover {
+    font-weight: 501;
+}
+
+
+.list-group-item-action:hover {
+    background-color: #5e58582e;
+    box-shadow: #fff;
+}
+.message-red-dot{
+    font-size: 0.5rem;
+}
+
+/* Posts Section */
+
+.posts-page {
+    position: absolute;
+    left: 21.2%;
+    margin: 22px auto auto;
+}
+
+/* Status Bar */
+
+.costum-status-circle {
+    height: 70px;
+    width: 70px;
+}
+
+.hidden-file-input {
+    display: none;
+}
+
+.status-btn-layout {
+    position: absolute;
+    right: 2px;
+    top: 47px;
+}
+
+/* Profile and Suggestion */
+/* #current-account{
+  position:absolute;
+  right: 20px;
+  
+} */
+.img-thumbnail {
+    height: 50px;
+    width: 50px;
+}
+
+/* Suggestion and profile*/
+.costum-sug-font {
+    font-size: 1.1rem;
+}
+.account-and-suggestion {
+    position: absolute;
+    right: 1.2%;
+    margin: 10px auto auto;
+
+}
+
+ 
+
+.post-icon:hover{
+    color: #808080;
+}
+.follow-hover-effect:hover{
+    color: #ffffff;
+}
+
+
+/* Media Query Section */
+
+@media (min-width: 1159px) and (max-width: 1264px){
+    #statusPosts .col-md-6{
+     left: 95px;
+     width: 63%;
+    }
+}
+
+@media (max-width : 1264px){
+    #verNavBar .media-text{
+     display: none;
+    }
+    #verNavBar .hor-nav{
+        width: 4rem;
+    }
+    #verNavBar .brand-logo{
+        display: block;
+        margin-right: 14px;
+    }
+    #verNavBar .brand-name{
+        display: none;
+    }
+    #verNavBar .hor-nav-icon{
+        width: 100%;
+    }
+}
+
+@media (max-width : 1160px){
+    #accountSuggestions{
+        display: none;
+    }
+    #statusPosts .col-md-6{
+        width: 63%;
+    }
+}
+
+
+/* Main Page Mobile Size */
+@media(min-width: 767px){
+    #statusPosts .navbar-brand{
+        display: none;
+    }
+    #statusPosts .nav{
+        display: none;
+    }
+
+    #verNavBar .costum-row-size{
+        padding-left: 0.3rem;
+        padding-right: 1rem;
+        justify-content: center;
+    }
+    
+}
+
+
+@media (max-width : 767px){
+    .body{
+        padding-bottom: 15%;
+        padding-top: 11%;
+
+    }
+    
+    #verNavBar .col-md-3{
+        display:none;
+    }
+    #verNavBar .col-sm-12{
+        display: flex;
+        /* align-items: flex-end; */
+    }
+   
+    
+    #verNavBar .h-nav-decoration{
+        flex-direction: row;
+        padding: 0;
+        margin: 0;
+        
+    }
+    #verNavBar .hor-nav {
+        position: fixed;
+        bottom: 0;
+        border-right: 0px;
+        border-top: 1px solid black;
+        width: 100%;
+        height: 65px;
+        box-shadow: 0 0 3px rgba(0, 0, 0, 0.2);
+        background-color: #ffffff;
+        overflow-x: auto;
+        display: flex;
+        z-index: 9999;
+        left: 0;
+        padding-top: 0;
+        margin-top: 0;
+    }
+    #verNavBar .list-group-item-action{
+        width: 20%;
+        height: fit-content;
+        color: black;
+        padding: 0 5px 0 5px;
+    }
+    #verNavBar .nav{
+        width: 100%;
+        
+    }
+    #verNavBar .nav-link{
+       display: flex; 
+       flex-direction: column;
+       align-items: center;
+       justify-content: center;
+       flex-grow: 1;
+       min-width: 30px;
+       overflow: hidden;
+       white-space: nowrap;
+       -webkit-tap-highlight-color: transparent;
+       transition: background-color 0.1s ease-in-out;
+       
+        
+    }
+    #verNavBar .nav-item{
+        padding: 0 10px 0 10px;
+    }
+    #verNavBar .navbar-brand{
+        display: none;
+    }
+    #verNavBar .media-icons{
+        display: none;
+    }
+    #verNavBar .row{
+        padding-left: 0;
+    }
+    #verNavBar .costum-row-size{
+        margin-top: 0;
+        padding-left: 0;
+        padding-right: 0;
+
+    }
+    #verNavBar .pt-4{
+        padding-top: 0;
+    }
+    #verNavbar .mt-4{
+        margin-top: 0;
+    }
+    #verNavBar .media-notification-xmobile{
+        display: block;
+    }
+    .costum-dropdown-menu{
+        display: none;
+    }
+    
+
+    /* Status Post Mobile size */
+    #statusPosts .nav{
+       position: fixed;
+       top: 0;
+       left: 0;
+       width: 100%;
+       height: 56px;
+       overflow-x: auto;
+       display: flex;
+       z-index: 9999;
+       box-shadow: 0 0 3px rgba(0, 0, 0, 0.2);
+       background-color: #ffffff;
+    }
+    #statusPosts .col-md-6{
+       padding-top: 60px;
+       width: 90%;
+       left: 3.5%;
+    }
+    #statusPosts .media-text{
+        display: none;
+    }
+    #statusPosts .media-notification-xmobile{
+        display: none;
+    }
+   
+}
+
+@media (max-width : 735px){
+    .posts-page {
+        position: absolute;
+        left: 7%;
+        right : 7%;
+        margin-bottom: 5rem;
+    }
+    .container-narrow{
+        margin-bottom: 5rem;
+    }
+   
+}
+
+
+/* Extra small Mobile Size Top NavBar */
+@media (max-width : 625px){
+    #statusPosts .media-search-bar{
+        display: none;
+    }
+    
+    #verNavBar .media-search-xmobile{
+        display:block;
+    }
+    #statusPosts .media-notification-xmobile{
+        display: block;
+    }
+    #verNavBar .media-notification-xmobile{
+        display: none;
+    }
+
+    #statusPosts .bottom-margin{
+        margin-bottom: 50px;
+    }
+   
+}
+@media (max-width : 309px){
+    #statusPosts .navbar-brand{
+        font-size: 1.8rem;
+        padding-top: 3px;
+    }
+}
+
+/* Remove hover Effect from Nav Bar Icons */
+@media only screen and (max-width : 767px) {
+.list-group-item-action:hover {
+    background-color: initial;
+    box-shadow: initial;
+    opacity: 1;
+}
+}
+
+
+
+@media (min-width: 868px) {
+    .col-md-9-costum {
+        flex: 0 0 auto;
+        width: 75%;
+    }
+}

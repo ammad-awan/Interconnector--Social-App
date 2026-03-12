@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+    <%= typeof(title)=="undefined" ? 'Interconnector' : `${title} | interconnector` %>
+  </title>
+
+
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;900&family=Ubuntu&display=swap"
+    rel="stylesheet">
+
+  <!-- Css Stylesheets -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/videos.css">
+  <link rel="stylesheet" href="/main.css">
+  <link rel="icon" href="/images/favicon.ico?v=2">
+
+  <!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/c45016971f.js" crossorigin="anonymous"></script>
+
+  <!-- Bootstrap Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+    integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
+    crossorigin="anonymous"></script>
+</head>
+
+<body>
+  <!-- Cources Section -->
+  <div class="home-posts w-100">
+    <div class="container p-0" style="box-shadow: none;">
+      <div class="nav-bar pt-0">
+        <section id="verNavBar">
+          <div class="col-md-3 col-sm-12 hor-nav">
+            <nav class="nav navbar-nav navbar-white ps-2">
+              <!-- Nav Brand -->
+              <a class="navbar-brand" href="/"><span class="brand-logo ps-1"><i
+                    class="fa-solid fa-dice-d20 "></i></span> <span class="brand-name">inter<span
+                    class="brand-color">connector</span></span> </a>
+              <!-- Nav Items -->
+              <div class="row costum-row-size mx-0">
+                <div class="col-md-12 col-sm-12  px-0">
+                  <ul class="nav navbar-nav text-start list-group costum-hover-effect h-nav-decoration">
+                    <li class="nav-item  mb-1 py-1 px-2 list-group-item-action rounded">
+                      <a class="nav-link hor-nav-font" href="/"><span><i
+                            class="fa-solid fa-house hor-nav-icon"></i></span> <span
+                          class="media-text ps-3">Home</span></a>
+                    </li>
+                    <li class="nav-item mb-1 py-1 px-2 list-group-item-action rounded media-icons">
+                      <a class="nav-link hor-nav-font" href="/messages"><span><i
+                            class="fa-brands fa-facebook-messenger hor-nav-icon position-relative">
+                            <span
+                              class="position-absolute top-0 start-75 translate-middle badge rounded-pill bg-danger message-red-dot">
+                              1
+                              <span class="visually-hidden">unread messages</span>
+                            </span></i></span> <span class="media-text ps-3">Messages</span></a>
+                    </li>
+                    <li class="nav-item mt-0 my-1 py-1 px-2 list-group-item-action rounded">
+                      <a class="nav-link hor-nav-font" href="/videos"><span><i
+                            class="fa-solid fa-video hor-nav-icon"></i></span> <span
+                          class="media-text ps-3">Cources</span></a>
+                    </li>
+                    <li class="nav-item mb-1 py-1 px-2 list-group-item-action rounded">
+                      <a class="nav-link hor-nav-font" href="/create-buttons"><span><i
+                            class="fa-solid fa-square-plus hor-nav-icon"></i></span> <span
+                          class="media-text ps-3">Create</span></a>
+                    </li>
+                    <li
+                      class="nav-item mb-1 py-1 px-2 list-group-item-action rounded media-icons media-notification-xmobile">
+                      <a class="nav-link hor-nav-font" href="/notifications"><span><i
+                            class="fa-solid fa-heart hor-nav-icon"></i></span> <span
+                          class="media-text ps-3">Notifications</span></a>
+                    </li>
+                    <li class="nav-item mb-1 py-1 px-2 list-group-item-action rounded media-icons media-search-xmobile">
+                      <a href="#" class="nav-link hor-nav-font header-search-icon" title="Search" data-toggle="tooltip"
+                        data-placement="top"><span><i class="fa-solid fa-magnifying-glass hor-nav-icon"></i></span>
+                        <span class="media-text ps-3">Search</span></a>
+                    </li>
+                    <li class="nav-item mb-1 py-1 px-2 list-group-item-action rounded">
+                      <a class="nav-link hor-nav-font" href="/profile/<%= user.username %>"><span><i
+                            class="fa-solid fa-user hor-nav-icon"></i></span> <span
+                          class="media-text ps-3">Profile</span></a>
+                    </li>
+
+                    <!-- Menu Toggler Button -->
+                    <li class="nav-item mt-5 px-0 list-group-item-action rounded media-icons">
+                      <div class="input-group">
+                        <button class="btn w-100 px-2 text-start rounded border-0" type="button"
+                          data-bs-toggle="dropdown">
+                          <span class="nav-link hor-nav-font"><i class="fa-solid fa-bars hor-nav-icon"></i> <span
+                              class="media-text ps-3">More</span></span>
+                        </button>
+                        <ul class="dropdown-menu w-100">
+                          <li><a class="dropdown-item" href="/about-us">About Us</a></li>
+                          <li><a class="dropdown-item" href="/report-an-issue">Report an Issue</a></li>
+                          <li>
+                            <form action="/logout" method="POST" class="dropdown-item">
+                              <button class="btn ps-0 py-0 w-100 text-start" type="submit">Log Out</button>
+                            </form>
+                          </li>
+                        </ul>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </nav>
+          </div>
+        </section>
+      </div>
+      <div class="row g-4 cources-side mt-0">
+
+        <%- include("includes/flash") %>
+
+          <!--Top NavBar of Videos On Mobile Size -->
+          <!-- <section id="statusPosts">
+    <div class="justify-content-start">
+        <nav class="nav navbar-nav navbar-expand-md d-flex flex-row">
+          <a class="navbar-brand  px-2 me-auto" href="/">inter<span class="brand-color">connector</span></a>
+          <div class="media-search-bar me-2">
+            <li class="nav-item mb-1 py-1 ps-0 pe-2 list-group-item-action rounded media-icons media-search-xmobile">
+              <a href="#" class="nav-link hor-nav-font mr-2 header-search-icon" title="Search" data-toggle="tooltip" data-placement="top"><span><i
+                   class="fa-solid fa-magnifying-glass hor-nav-icon ps-2"></i></span> <span class="media-text ps-3">Search</span></a>
+          </li>
+          </div>
+  </section> -->
+
+          <% if (videos.length) { %>
+
+            <!-- Top Search Bar for videos Dashboard -->
+            <div class="search-bar-container mt-0" style="z-index: 55555;">
+              <div class="logo pe-2">
+                <a class="navbar-brand" href="/">
+                  <span class="brand-logo"><i class="fa-solid fa-dice-d20 "></i></span>
+                  <span class="brand-name">
+                    <span class="text-white">inter</span><span class="brand-color">connector</span>
+                  </span>
+                </a>
+              </div>
+              <div class="search-bar">
+                <input type="text" id="live-search-field" class="live-search-field" placeholder="Search videos..." />
+                <button class="search-btn">
+                  <i class="fas fa-search"></i>
+                </button>
+
+                <span class="close-live-search ms-2 text-light"><i class="fas fa-times-circle"></i></span>
+                <!-- Close Button -->
+              </div>
+
+
+              <div class="user-actions ps-2">
+                <button class="upload-btn justify-content-center">
+                  <span class="pe-1 justify-content-center" style="position: relative; top: 3px;">
+                    <span class="create-video-icon">
+                      <i class="fa-solid fa-video"></i>
+                      <i class="fa-solid fa-plus"></i>
+                    </span>
+                  </span>
+                  <a href="/create-video" class="text-decoration-none text-light">
+                    <span class="upload-video-text">Upload Video</span>
+                  </a>
+                </button>
+                <div class="profile-menu">
+                  <img src="<%= user.avatar %>" alt="User Avatar" />
+                  <span class="user-name">
+                    <%= user.username %>
+                  </span>
+                  <i class="fas fa-chevron-down"></i>
+                  <ul class="dropdown-menu">
+                    <li><a href="/profile/<%= user.username %>/videos">Profile</a></li>
+                    <li>
+                      <form action="/logout" method="POST">
+                        <button class="btn ps-0 py-0 w-100 text-start" type="submit">Log Out</button>
+                      </form>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Results Container (Positioned outside the navbar) -->
+            <div class="live-search-results-container">
+              <div class="circle-loader"></div> <!-- Loader -->
+              <div class="live-search-results"></div>
+            </div>
+
+            <div class="">
+              <div class="circle-loader-videos"></div>
+              <div class="live-search-results-videos"></div>
+            </div>
+            <div class="container mb-4" style="box-shadow: none;">
+              <div class="row g-4 m-0 ms-1">
+                <% videos.forEach(video=> { %>
+                  <div class=" col-md-6 col-sm-12 " style="@media (min-width: 992px){
+            flex: 0 0 auto;
+            max-width: 100%;
+          }">
+                    <a href="/video/<%= video._id %>" class="text-decoration-none">
+                      <div class="card h-90 border-0">
+                        <% if (video.media && video.media.mimetype==="video/mp4" ) { %>
+                          <video class="card-img-top rounded video-hover" muted
+                            style="max-height: 250px; object-fit: cover;">
+                            <source src="/<%= video.media.path %>" type="<%= video.media.mimetype %>">
+                            Your browser does not support the video tag.
+                          </video>
+                          <% } %>
+                            <div class="card-body p-0 pe-1" style="border-radius: 5px;">
+                              <!-- Title and Views Section -->
+                              <h6 class="card-title text-dark fw-bold mb-1 video-title-hover"
+                                style="cursor: pointer; font-size: 1rem;">
+                                <a href="/video/<%= video._id %>" class="text-decoration-none text-dark">
+                                  <%= video.title %>
+                                </a>
+
+                              </h6>
+
+                              <div class="text-muted small d">
+                                <p class="text-muted small mb-0 d-inline me-1">
+                                  <%= Math.floor(Math.random() * 90 + 10) %>k views
+                                </p>
+                                •
+                                <time class="ms-1" datetime="<%= video.createdDate.toISOString() %>">
+                                  <%= video.createdDate.toLocaleDateString() %>
+                                </time>
+                              </div>
+                              <!-- Profile, Date, and Toggler Section -->
+                              <div class="d-flex align-items-center mb-2">
+                                <a href="/profile/<%= video.author.username %>" class="me-2">
+                                  <img src="<%= video.author.avatar %>" alt="Profile" class="rounded-circle border"
+                                    style="width: 40px; height: 40px;">
+                                </a>
+                                <div class="d-flex flex-column">
+                                  <a href="/profile/<%= video.author.username %>"
+                                    class="text-decoration-none text-dark fw-semibold" style="font-size: 1rem;">
+                                    <%= video.author.username %>
+                                  </a>
+                                </div>
+                                <div class="ms-auto">
+                                  <button class="btn btn-link p-0 text-muted" data-bs-toggle="dropdown">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                  </button>
+                                  <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><button class="dropdown-item">Share</button></li>
+                                    <li><button class="dropdown-item">Copy link</button></li>
+                                  </ul>
+                                </div>
+                              </div>
+                            </div>
+                      </div>
+                    </a>
+                  </div>
+                  <% }) %>
+
+                    <style>
+                      .video-hover:hover {
+                        transform: scale(1.02);
+                        transition: transform 0.3s ease;
+                      }
+
+                      .video-hover:hover {
+                        animation-play-state: running;
+                      }
+
+                      .video-title-hover:hover {
+                        text-decoration: underline;
+                      }
+                    </style>
+
+                    <style>
+                      .live-search-results-container {
+                        position: relative;
+                        width: 98.5%;
+                        margin-top: 10px;
+                        /* Adjust margin if needed */
+
+                      }
+
+                      @media (max-width: 1000px) {
+                        .live-search-results-container {
+                          max-width: 95.4%;
+                        }
+                      }
+
+                      .live-search-results {
+                        display: none;
+                        position: absolute;
+                        background: white;
+                        width: 100%;
+                        max-height: 300px;
+                        overflow-y: auto;
+                        z-index: 1000;
+                        border: 1px solid #ccc;
+                        border-radius: 5px;
+                        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+                      }
+
+                      .live-search-results ul {
+                        list-style-type: none;
+                        padding: 0;
+                        margin: 0;
+                      }
+
+                      .live-search-results li {
+                        padding: 10px;
+                        border-bottom: 1px solid #eee;
+                        cursor: pointer;
+                      }
+
+                      .live-search-results li:hover {
+                        background: #f9f9f9;
+                      }
+
+                      .circle-loader {
+                        display: none;
+                        margin: 10px auto;
+                        width: 50px;
+                        height: 50px;
+                        border: 3px solid #ccc;
+                        border-top: 3px solid #333;
+                        border-radius: 50%;
+                        animation: spin 0.8s linear infinite;
+                      }
+
+                      @keyframes spin {
+                        0% {
+                          transform: rotate(0deg);
+                        }
+
+                        100% {
+                          transform: rotate(360deg);
+                        }
+                      }
+                    </style>
+
+
+                    <script>
+                      document.querySelector('#live-search-field').addEventListener('input', async function () {
+                        const query = this.value.trim();
+                        const resultsContainer = document.querySelector('.live-search-results');
+                        const loader = document.querySelector('.circle-loader');
+
+                        if (query) {
+                          loader.style.display = 'block'; // Show loader
+                          try {
+                            const response = await fetch(`/search?q=${encodeURIComponent(query)}`);
+                            const results = await response.json();
+                            loader.style.display = 'none'; // Hide loader
+
+                            if (results.length > 0) {
+                              resultsContainer.innerHTML = results
+                                .map(
+                                  (result) => `<li onclick="location.href='/video/${result._id}'">${result.title}</li>`
+                                )
+                                .join('');
+                              resultsContainer.style.display = 'block';
+                            } else {
+                              resultsContainer.innerHTML = '<li>No results found</li>';
+                              resultsContainer.style.display = 'block';
+                            }
+                          } catch (err) {
+                            loader.style.display = 'none';
+                            console.error('Error fetching search results:', err);
+                          }
+                        } else {
+                          resultsContainer.style.display = 'none';
+                        }
+                      });
+
+                    </script>
+
+                    <style>
+                      .search-bar-container {
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        background-color: #1e1e2fc1;
+                        padding: 10px 20px;
+                        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                      }
+
+                      .logo img {
+                        height: 40px;
+                      }
+
+                      .search-bar {
+                        display: flex;
+                        align-items: center;
+                        width: 50%;
+                      }
+
+                      .search-bar input {
+                        width: 100%;
+                        padding: 8px 12px;
+                        border: 1px solid #ccc;
+                        border-radius: 20px 0 0 20px;
+                        outline: none;
+                        font-size: 16px;
+                      }
+
+                      .search-bar .search-btn {
+                        background-color: #007bff;
+                        border: none;
+                        padding: 8px 15px;
+                        border-radius: 0 20px 20px 0;
+                        color: white;
+                        cursor: pointer;
+                        display: flex;
+                        align-items: center;
+                      }
+
+                      .search-bar .search-btn:hover {
+                        background-color: #0056b3;
+                      }
+
+                      .search-bar .search-btn i {
+                        font-size: 18px;
+                      }
+
+                      .user-actions {
+                        display: flex;
+                        align-items: center;
+                      }
+
+                      .upload-btn {
+                        background-color: #28a745;
+                        border: none;
+                        padding: 0px 10px;
+                        color: white;
+                        border-radius: 5px;
+                        cursor: pointer;
+                        margin-right: 20px;
+                      }
+
+                      .upload-btn:hover {
+                        background-color: #218838;
+                      }
+
+                      .profile-menu {
+                        position: relative;
+                        display: flex;
+                        align-items: center;
+                        cursor: pointer;
+                      }
+
+                      .profile-menu img {
+                        height: 35px;
+                        width: 35px;
+                        border-radius: 50%;
+                        margin-right: 10px;
+                      }
+
+                      .profile-menu .user-name {
+                        color: white;
+                        margin-right: 5px;
+                        font-size: 16px;
+                      }
+
+                      .profile-menu .fa-chevron-down {
+                        color: white;
+                      }
+
+                      .dropdown-menu {
+                        position: absolute;
+                        top: 100%;
+                        right: 0;
+                        background-color: white;
+                        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                        border-radius: 5px;
+                        display: none;
+                        list-style: none;
+                        margin: 0;
+                        padding: 10px 0;
+                      }
+
+                      .dropdown-menu li {
+                        padding: 10px 20px;
+                        white-space: nowrap;
+                      }
+
+                      .dropdown-menu li a {
+                        text-decoration: none;
+                        color: #333;
+                      }
+
+                      .dropdown-menu li:hover {
+                        background-color: #f8f9fa;
+                      }
+
+                      .profile-menu:hover .dropdown-menu {
+                        display: block;
+                      }
+                    </style>
+
+                    <style>
+                      @media (max-width: 1000px) {
+                        .brand-name {
+                          display: none;
+                        }
+
+                        .brand-logo {
+                          display: block;
+                          font-size: 1.9rem;
+                          padding: 0;
+                          margin-left: 0;
+                        }
+                      }
+
+                      @media (max-width: 1194px) {
+                        .upload-btn {
+                          display: flex;
+                          align-items: center;
+                          justify-content: center;
+                          padding: 8px;
+                          font-size: 1rem;
+                          padding: 3px;
+                          border-radius: 5px;
+                        }
+
+                        .upload-btn .upload-video-text {
+                          display: none;
+                        }
+
+                        .upload-btn::before {
+                          font-family: "Font Awesome 5 Free";
+                          font-weight: 900;
+                          font-size: 1.2rem;
+                        }
+                      }
+                    </style>
+
+                    <style>
+                      .create-video-icon {
+                        position: relative;
+                        display: inline-block;
+                        width: 40px;
+                        height: 40px;
+                        border-radius: 50%;
+                        color: white;
+                        text-align: center;
+                        line-height: 40px;
+                        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                        cursor: pointer;
+                        transition: transform 0.2s ease, box-shadow 0.2s ease;
+                        margin-bottom: 3px;
+                      }
+
+                      .create-video-icon:hover {
+                        transform: scale(1.1);
+                        box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+                      }
+
+                      .create-video-icon .fa-video {
+                        font-size: 20px;
+                      }
+
+                      .create-video-icon .fa-plus {
+                        position: absolute;
+                        top: 2px;
+                        right: 2px;
+                        font-size: 12px;
+                        background-color: #7c98a3;
+                        /* Green for contrast */
+                        border-radius: 50%;
+                        padding: 2px;
+                        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+                      }
+                    </style>
+
+
+                    <script>
+                      document.querySelectorAll('.video-hover').forEach(video => {
+                        video.addEventListener('mouseenter', () => video.play());
+                        video.addEventListener('mouseleave', () => video.pause());
+                      });
+                    </script>
+
+              </div>
+            </div>
+            </a>
+            <% } else { %>
+              <div class="d-flex flex-column align-items-center justify-content-center py-5">
+                <div class="text-center bg-white shadow p-5 rounded" style="max-width: 600px;">
+                  <h2 class="fw-bold text-primary mb-3">Hello, <%= user.username %>!</h2>
+                  <p class="lead text-muted">
+                    Your video section is currently empty. Start searching for exploring and subscribing to find great
+                    content!
+                  </p>
+                  <a href="#" class="btn btn-primary btn-lg rounded-pill mt-3 header-video-search-icon">
+                    <i class="fas fa-search me-2"></i> Start Searching
+                  </a>
+                </div>
+              </div>
+              <% } %>
+
+
+                <style>
+                  .card {
+                    transition: transform 0.3s ease, box-shadow 0.3s ease;
+                  }
+
+                  .card:hover {
+                    transform: scale(1.03);
+                    box-shadow: 0px 5px 2px rgba(0, 0, 0, 0.1);
+                  }
+
+                  .card-img-top {
+                    border-radius: 8px 8px 0 0;
+                  }
+
+                  .card-title {
+                    font-size: 1.1rem;
+                    font-weight: 600;
+                    /* Bold enough for distinction */
+                    color: #333;
+                    margin-bottom: 0;
+                    /* Remove extra spacing below */
+                  }
+
+                  .card-body {
+                    text-align: left;
+                    /* Align content to the left */
+                    padding: 15px;
+                    /* Compact padding for tighter layout */
+                  }
+
+                  .text-muted.small {
+                    font-size: 0.85rem;
+                    margin-bottom: 0.25rem;
+                    /* Minimized spacing for views and date */
+                  }
+
+                  .btn-link {
+                    padding: 0;
+                    margin: 0;
+                    background-color: transparent;
+                    border: none;
+                    color: #888;
+                    font-size: 1.2rem;
+                  }
+
+                  .btn-link:hover {
+                    color: #333;
+                  }
+
+                  .dropdown-menu {
+                    min-width: 150px;
+                    font-size: 0.9rem;
+                  }
+
+                  .text-primary {
+                    color: #007bff !important;
+                  }
+
+                  .btn-primary {
+                    background-color: #007bff;
+                    border: none;
+                    transition: background-color 0.3s ease;
+                  }
+
+                  .btn-primary:hover {
+                    background-color: #0056b3;
+                  }
+
+                  .rounded-pill {
+                    border-radius: 50rem;
+                  }
+                </style>
+
+      </div>
+    </div>
+  </div>
+
+
+
+  <style>
+    /* style for costum video search results */
+
+    .video-card {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 10px;
+      background: #fff;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .video-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .video-thumbnail img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .video-details {
+      margin-top: 10px;
+    }
+
+    .video-title {
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .video-duration {
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+
+
+
+    /* for videos result */
+
+
+    .video-results {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .results-header {
+      font-size: 1.25rem;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .video-card {
+      background-color: #f9f9f9;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .video-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .video-thumbnail img {
+      width: 100px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .video-details {
+      flex: 1;
+    }
+
+    .video-title {
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .video-metadata {
+      font-size: 0.85rem;
+      margin-top: 4px;
+      color: #666;
+    }
+  </style>
+
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="chat.js"></script> <!-- Chat class definition -->
+  <script src="/main-bundled.js"></script>
+</body>
+
+</html>
